@@ -2156,8 +2156,22 @@ function PagesSection() {
   const fetchPages = useCallback(async () => {
     setLoading(true)
     try {
+      // Try pages API first, fall back to site-settings
       const res = await fetch('/api/admin/pages')
-      if (res.ok) { const data = await res.json(); setPages(data) }
+      if (res.ok) {
+        const data = await res.json()
+        if (Array.isArray(data)) { setPages(data); setLoading(false); return }
+      }
+      // Fallback: load from site-settings with category=page_content
+      const res2 = await fetch('/api/admin/site-settings?category=page_content')
+      if (res2.ok) {
+        const data = await res2.json()
+        const shaped = (data || []).map((s: any) => ({
+          page: s.key.replace('page_', ''),
+          content: s.value,
+        }))
+        setPages(shaped)
+      }
     } catch { /* ignore */ }
     setLoading(false)
   }, [])
@@ -2183,22 +2197,33 @@ function PagesSection() {
     if (!selected) return
     setSaving(true)
     try {
-      // content is the JSON blob; title defaults to the page key inside the route
-      const payload = {
-        page: selected.page,
-        title: form.title || form.heroTitle || form.mayorName || selected.label,
-        content: JSON.stringify(form),
-      }
+      const content = JSON.stringify(form)
+      const title = form.title || form.heroTitle || form.mayorName || selected.label
+
+      // Try pages API first
       const res = await fetch('/api/admin/pages', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ page: selected.page, title, content }),
       })
       if (res.ok) {
         toast({ title: '✓ Page updated!' })
         fetchPages()
+        setSaving(false)
+        return
+      }
+
+      // Fallback: save to site-settings
+      const res2 = await fetch('/api/admin/site-settings', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key: `page_${selected.page}`, value: content, category: 'page_content' }),
+      })
+      if (res2.ok) {
+        toast({ title: '✓ Page updated!' })
+        fetchPages()
       } else {
-        const d = await res.json()
+        const d = await res2.json()
         toast({ title: 'Error saving page', description: d.error || '', variant: 'destructive' })
       }
     } catch { toast({ title: 'Network error', variant: 'destructive' }) }
@@ -2292,15 +2317,15 @@ function MayorInfoSection() {
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
 
-  const MAYOR_PROFILE_KEY = 'mayor-profile'
+  const SETTING_KEY = 'mayor_profile_json'
 
   const loadProfile = useCallback(() => {
-    fetch(`/api/admin/pages?page=${MAYOR_PROFILE_KEY}`)
+    fetch(`/api/admin/site-settings?category=mayor`)
       .then(r => r.ok ? r.json() : [])
       .then((data: any[]) => {
-        const row = Array.isArray(data) ? data[0] : data
-        if (row) {
-          try { const c = JSON.parse(row.content || '{}'); setForm(p => ({ ...p, ...c })) } catch { /* ignore */ }
+        const row = Array.isArray(data) ? data.find((s: any) => s.key === SETTING_KEY) : null
+        if (row?.value) {
+          try { const c = JSON.parse(row.value); setForm(p => ({ ...p, ...c })) } catch { /* ignore */ }
         }
         setLoading(false)
       })
@@ -2312,22 +2337,17 @@ function MayorInfoSection() {
   const handleSave = async () => {
     setSaving(true)
     try {
-      const payload = {
-        page: MAYOR_PROFILE_KEY,
-        title: `Mayor's Profile — ${form.name || 'Dessie City'}`,
-        content: JSON.stringify(form),
-      }
-      const res = await fetch('/api/admin/pages', {
-        method: 'POST',
+      const res = await fetch('/api/admin/site-settings', {
+        method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ key: SETTING_KEY, value: JSON.stringify(form), category: 'mayor' }),
       })
       if (res.ok) {
         toast({ title: '✓ Mayor profile saved!' })
         loadProfile()
       } else {
         const d = await res.json()
-        toast({ title: 'Error saving profile', description: d.error || '', variant: 'destructive' })
+        toast({ title: 'Error saving profile', description: d.error || 'Failed to save', variant: 'destructive' })
       }
     } catch { toast({ title: 'Network error', variant: 'destructive' }) }
     setSaving(false)
