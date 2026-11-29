@@ -646,7 +646,7 @@ export default function HomePage() {
   return (
     <main>
       {/* ═══════════════════ 1. HERO IMAGE SLIDER ═══════════════════ */}
-      <section className="relative h-[55vh] sm:h-[65vh] overflow-hidden">
+      <section className="relative h-[52vh] sm:h-[60vh] overflow-hidden">
         {/* Slides */}
         <AnimatePresence>
           <motion.div
@@ -659,127 +659,170 @@ export default function HomePage() {
           >
             <motion.img
               initial={{ scale: 1 }}
-              animate={{ scale: currentSlide === 0 ? 1.08 : 1.05 }}
+              animate={{ scale: currentSlide === 0 ? 1.06 : 1.04 }}
               transition={{ duration: currentSlide === 0 ? 12 : 6, ease: 'linear' }}
               src={heroSlidesDynamic[currentSlide]?.image}
               alt={`Dessie City Slide ${currentSlide + 1}`}
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-black/60" />
+            {/* Matching the screenshot: dark overlay, lighter in centre */}
+            <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/35 to-black/55" />
           </motion.div>
         </AnimatePresence>
 
-        {/* Content overlay */}
-        <div className="relative z-10 h-full flex flex-col items-center justify-center px-4">
-          {/* Slide tag badge */}
-          {heroSlidesDynamic[currentSlide]?.tag && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="mt-6 mb-4 px-3 py-1 bg-white/20 backdrop-blur-md rounded border border-white/30 text-white text-xs font-bold tracking-widest shadow-xl"
-            >
-              {heroSlidesDynamic[currentSlide].tag}
-            </motion.div>
-          )}
-
-          {/* Main Title */}
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="text-4xl sm:text-6xl md:text-7xl font-extrabold text-white text-center drop-shadow-2xl max-w-5xl tracking-tight leading-tight"
-          >
-            {heroSlidesDynamic[currentSlide]?.title}
-          </motion.h1>
-
-          {/* Subtitle */}
+        {/* ── Mayor welcome overlay (matches screenshot exactly) ── */}
+        <div className="relative z-10 h-full flex flex-col items-center justify-center px-4 text-center">
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            key={`tag-${currentSlide}`}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="mt-6 text-lg sm:text-xl md:text-2xl text-white/90 text-center max-w-3xl drop-shadow-lg font-light"
+            transition={{ duration: 0.5, delay: 0.15 }}
+            className="text-white/90 text-sm sm:text-base font-medium tracking-wide mb-3 drop-shadow"
           >
-            {heroSlidesDynamic[currentSlide]?.subtitle}
+            {currentSlide === 0 ? "Mayor's Welcome Message:" : (heroSlidesDynamic[currentSlide]?.tag || '')}
           </motion.p>
 
-          {/* Buttons */}
-          <motion.div
-            className="mt-6 flex flex-col sm:flex-row gap-4 justify-center"
-            initial={{ opacity: 0, y: 20 }}
+          <motion.h1
+            key={`title-${currentSlide}`}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
+            transition={{ duration: 0.75, delay: 0.25 }}
+            className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-white drop-shadow-2xl max-w-4xl leading-tight"
           >
-            <Button
-              size="lg"
-              className="bg-[#1a6b3c] hover:bg-[#155d33] text-white font-bold tracking-wider px-8"
+            {currentSlide === 0
+              ? 'Welcome to Dessie City Administration — The Capital of Heritage, Harmony, and Progress!'
+              : heroSlidesDynamic[currentSlide]?.title}
+          </motion.h1>
+
+          {currentSlide !== 0 && (
+            <motion.p
+              key={`sub-${currentSlide}`}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.4 }}
+              className="mt-4 text-base sm:text-lg text-white/85 max-w-2xl drop-shadow font-light"
+            >
+              {heroSlidesDynamic[currentSlide]?.subtitle}
+            </motion.p>
+          )}
+
+          {/* Gold CTA button matching screenshot */}
+          <motion.div
+            key={`cta-${currentSlide}`}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.5 }}
+            className="mt-7"
+          >
+            <button
               onClick={() => navigateTo('services')}
+              className="inline-flex items-center gap-2 px-8 py-3 rounded bg-[#c8a415] hover:bg-[#b8940f] text-white font-semibold text-sm tracking-wide shadow-lg transition-all hover:shadow-xl hover:scale-105 active:scale-100"
             >
-              EXPLORE SERVICES
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="border-white/30 text-white font-bold tracking-wider px-8 hover:bg-white/10 hover:text-white"
-              onClick={() => navigateTo('about')}
-            >
-              LEARN MORE
-            </Button>
+              Explore Mesob Digital Services
+            </button>
           </motion.div>
         </div>
 
         {/* Arrow navigation */}
         <button
           onClick={prevSlide}
-          className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center text-white hover:bg-white/30 transition-colors"
+          className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/25 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/45 transition-colors"
           aria-label="Previous slide"
         >
-          <ChevronLeft className="w-6 h-6" />
+          <ChevronLeft className="w-5 h-5" />
         </button>
         <button
           onClick={nextSlide}
-          className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center text-white hover:bg-white/30 transition-colors"
+          className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/25 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/45 transition-colors"
           aria-label="Next slide"
         >
-          <ChevronRight className="w-6 h-6" />
+          <ChevronRight className="w-5 h-5" />
         </button>
 
         {/* Dot indicators */}
-        <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-1.5">
           {heroSlidesDynamic.map((_, i) => (
             <button
               key={i}
               onClick={() => goToSlide(i)}
-              className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
-                i === currentSlide ? 'bg-white w-8' : 'bg-white/40 hover:bg-white/60'
+              className={`h-2 rounded-full transition-all duration-300 ${
+                i === currentSlide ? 'bg-[#c8a415] w-7' : 'bg-white/50 hover:bg-white/70 w-2'
               }`}
               aria-label={`Go to slide ${i + 1}`}
             />
           ))}
         </div>
+      </section>
 
-        {/* ═══ Social Media Icons — Left Side ═══ */}
-        <div className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-30 hidden sm:flex flex-col items-center gap-2.5 slider-social-icons">
-          {socialIcons.map((s) => (
-            <Tooltip key={s.name}>
-              <TooltipTrigger asChild>
-                <a
-                  href="#"
-                  onClick={(e) => e.preventDefault()}
-                  className="relative w-8 h-8 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-125 hover:shadow-lg"
-                  style={{ backgroundColor: s.color }}
-                >
-                  <div
-                    className="w-3.5 h-3.5 text-white transition-colors duration-300 [&>svg]:w-full [&>svg]:h-full group-hover:text-[#1a1a1a]"
-                    dangerouslySetInnerHTML={{ __html: s.svg }}
-                  />
-                </a>
-              </TooltipTrigger>
-              <TooltipContent side="right" sideOffset={8}>
-                <p className="text-white bg-[#0d4a28] px-2 py-1 rounded-md text-xs font-bold">{s.name}</p>
-              </TooltipContent>
-            </Tooltip>
-          ))}
+      {/* ═══════════════════ 2. QUICK-ACCESS CARDS (matches screenshot 4-column row) ═══════════════════ */}
+      <section className="bg-white border-b border-gray-200 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-gray-200">
+
+            {/* Card 1: Access Public Services */}
+            <div className="p-6 hover:bg-gray-50 transition-colors cursor-pointer group" onClick={() => navigateTo('services')}>
+              <h3 className="font-bold text-[#1a2744] text-base mb-0.5 group-hover:text-[#1a6b3c] transition-colors">Access Public Services</h3>
+              <p className="text-xs text-gray-500 mb-4">Mesob Portal</p>
+              <div className="grid grid-cols-2 gap-x-4 gap-y-3">
+                {[
+                  { icon: Users, label: 'Resident ID' },
+                  { icon: Briefcase, label: 'Business Licensing' },
+                  { icon: MapPin, label: 'Land Administration' },
+                  { icon: ClipboardList, label: 'Track Case' },
+                ].map(({ icon: Icon, label }) => (
+                  <div key={label} className="flex flex-col items-center gap-1 text-center">
+                    <div className="w-10 h-10 rounded border border-gray-200 bg-gray-50 flex items-center justify-center group-hover:border-[#1a6b3c]/30 transition-colors">
+                      <Icon className="w-4.5 h-4.5 text-[#1a2744]" />
+                    </div>
+                    <span className="text-[0.68rem] text-gray-600 leading-tight">{label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Card 2: Invest in Dessie */}
+            <div className="p-6 hover:bg-gray-50 transition-colors cursor-pointer group" onClick={() => navigateTo('projects')}>
+              <h3 className="font-bold text-[#1a2744] text-base mb-0.5 group-hover:text-[#1a6b3c] transition-colors">Invest in Dessie</h3>
+              <p className="text-xs text-gray-500 mb-4">Sectors</p>
+              <ul className="space-y-2">
+                {['Manufacturing', 'Agro-Processing', 'Real Estate', 'Opal Trade'].map((item) => (
+                  <li key={item} className="flex items-center gap-2 text-sm text-gray-700">
+                    <span className="text-[#c8a415] text-base leading-none">◆</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Card 3: Discover Dessie Tourism */}
+            <div className="p-6 hover:bg-gray-50 transition-colors cursor-pointer group" onClick={() => navigateTo('tourism')}>
+              <h3 className="font-bold text-[#1a2744] text-base mb-0.5 group-hover:text-[#1a6b3c] transition-colors">Discover Dessie Tourism</h3>
+              <p className="text-xs text-gray-500 mb-4">Highlights</p>
+              <ul className="space-y-2">
+                {['Interfaith Heritage Sites', 'Lakes & Eco-Tourism', 'Wollo Cultural Center'].map((item) => (
+                  <li key={item} className="flex items-center gap-2 text-sm text-gray-700">
+                    <span className="text-[#c8a415] text-base leading-none">◆</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Card 4: Latest News & Updates */}
+            <div className="p-6 hover:bg-gray-50 transition-colors cursor-pointer group" onClick={() => navigateTo('news')}>
+              <h3 className="font-bold text-[#1a2744] text-base mb-4 group-hover:text-[#1a6b3c] transition-colors">Latest News & Updates</h3>
+              <ul className="space-y-3">
+                {homeNews.slice(0, 2).map((item) => (
+                  <li key={item.id} className="border-b border-gray-100 pb-3 last:border-0 last:pb-0">
+                    <p className="text-sm text-gray-800 font-medium leading-snug line-clamp-2 group-hover:text-[#1a2744]">
+                      {item.title.length > 60 ? item.title.slice(0, 57) + '…' : item.title}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+          </div>
         </div>
       </section>
 
