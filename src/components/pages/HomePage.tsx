@@ -199,7 +199,7 @@ const heroSlides = [
     tag: 'GOVERNANCE',
   },
   {
-    image: '/dessie-smart-center.png',
+    image: '/smart-service-center.png',
     title: 'Dessie Smart City 2025',
     subtitle: 'Advanced Digital Control Center — Real-Time City Monitoring & Governance',
     tag: 'TECHNOLOGY',
@@ -223,19 +223,19 @@ const heroSlides = [
     tag: 'CULTURE',
   },
   {
-    image: '/project-smart-city.png',
+    image: '/dessie-service-center.png',
     title: 'Digital Dessie — ዲጂታል ደሴ',
     subtitle: 'Smart Governance, E-Services & IoT Infrastructure for 450,000+ Residents',
     tag: 'TECHNOLOGY',
   },
   {
-    image: '/news-smart-city.png',
+    image: '/news-council-1.png',
     title: 'ቴክኖሎጂ ለሁሉም — Tech For All',
     subtitle: 'Smart City Sensors, Digital Kiosks & Modern Governance Across Dessie City',
     tag: 'TECHNOLOGY',
   },
   {
-    image: '/dessie-service-center.png',
+    image: '/dessie-service-counter.png',
     title: 'ዘመናዊ አገልግሎት ማዕከል',
     subtitle: 'Integrated One-Stop Service Hall — All Government Services Under One Roof',
     tag: 'SERVICES',
@@ -267,14 +267,14 @@ const hotels = [
 ]
 
 const featuredProjects = [
-  { title: 'Smart City', desc: 'Digital transformation of all city services and citizen engagement platforms.', image: '/project-smart-city.png', color: 'emerald' },
-  { title: 'Industrial Zone', desc: '500 Haktar zone to attract manufacturing investment and create jobs.', image: '/project-industrial.png', color: 'amber' },
-  { title: 'Road Network', desc: 'Expanding arterial roads, walkways, and modern traffic management.', image: '/project-road.png', color: 'blue' },
-  { title: 'Water & Sanitation', desc: 'Modern water supply and sanitation infrastructure for all residents.', image: '/project-water.png', color: 'cyan' },
-  { title: 'Education Hub', desc: 'New schools, vocational centers, and digital learning programs.', image: '/project-education.png', color: 'purple' },
-  { title: 'Healthcare', desc: 'Upgrading hospitals, clinics, and community health programs citywide.', image: '/project-healthcare.png', color: 'red' },
-  { title: 'Housing', desc: 'Affordable housing projects and urban development for growing families.', image: '/project-housing.png', color: 'orange' },
-  { title: 'Green Energy', desc: 'Solar and renewable energy installations to power the city sustainably.', image: '/promo-invest.png', color: 'lime' },
+  { title: 'Smart City',      desc: 'Digital transformation of all city services and citizen engagement platforms.', image: '/dessie-service-center.png',  color: 'emerald' },
+  { title: 'Industrial Zone', desc: '500 Haktar zone to attract manufacturing investment and create jobs.',          image: '/building-commercial.png',    color: 'amber'   },
+  { title: 'Road Network',    desc: 'Expanding arterial roads, walkways, and modern traffic management.',           image: '/building-road.png',           color: 'blue'    },
+  { title: 'Water & Sanitation', desc: 'Modern water supply and sanitation infrastructure for all residents.',      image: '/heritage-waterfall.png',      color: 'cyan'    },
+  { title: 'Education Hub',   desc: 'New schools, vocational centers, and digital learning programs.',              image: '/building-school.png',         color: 'purple'  },
+  { title: 'Healthcare',      desc: 'Upgrading hospitals, clinics, and community health programs citywide.',        image: '/building-hospital.png',       color: 'red'     },
+  { title: 'Housing',         desc: 'Affordable housing projects and urban development for growing families.',      image: '/building-alamude.png',        color: 'orange'  },
+  { title: 'Green Energy',    desc: 'Solar and renewable energy installations to power the city sustainably.',      image: '/city-aerial.png',             color: 'lime'    },
 ]
 
 const heritagePlaces = [
@@ -289,11 +289,11 @@ const heritagePlaces = [
 const promoSlides = [
   { image: '/promo-cbe-real.png', title: 'Commercial Bank of Ethiopia', subtitle: 'Get your CBE card + 500 Birr Bonus! Full range of banking services at your nearest branch.', tag: 'BANKING', accent: '#6B21A8' },
   { image: '/promo-awash-real.png', title: 'Awash Bank', subtitle: '24/7 e-Branch ATM service across Dessie. Nurturing like the river — your trusted banking partner.', tag: 'BANKING', accent: '#1D4ED8' },
-  { image: '/promo-dashen-real.png', title: 'Dashen Bank', subtitle: 'Pay with ease, shop with confidence. Visa card and modern digital banking solutions.', tag: 'BANKING', accent: '#1E3A5F' },
-  { image: '/promo-ethiotel-real.jpeg', title: 'Ethio Telecom', subtitle: '50% discount on mobile transactions! Fast 4G/LTE and fiber internet keeping Dessie connected.', tag: 'TELECOM', accent: '#166534' },
-  { image: '/promo-smart-city.png', title: 'Smart Dessie 2025', subtitle: 'Digital transformation is here — access all city services online with our new Smart City platform.', tag: 'GOVERNMENT', accent: '#0d4a28' },
-  { image: '/promo-invest.png', title: 'Invest in Dessie', subtitle: 'New 500-hectare industrial zone with tax incentives. Join 15,000+ businesses thriving here.', tag: 'INVESTMENT', accent: '#92400E' },
-  { image: '/promo-tourism.png', title: 'Visit Dessie', subtitle: 'Explore heritage sites, highland landscapes, and vibrant culture in the heart of Amhara Region.', tag: 'TOURISM', accent: '#0d4a28' },
+  { image: '/promo-dashen-real.png',   title: 'Dashen Bank',       subtitle: 'Pay with ease, shop with confidence. Visa card and modern digital banking solutions.',                   tag: 'BANKING',    accent: '#1E3A5F' },
+  { image: '/promo-ethiotel-real.jpeg',title: 'Ethio Telecom',     subtitle: '50% discount on mobile transactions! Fast 4G/LTE and fiber internet keeping Dessie connected.',           tag: 'TELECOM',    accent: '#166534' },
+  { image: '/dessie-service-counter.png', title: 'Smart Dessie 2025', subtitle: 'Digital transformation is here — access all city services online with our new Smart City platform.', tag: 'GOVERNMENT', accent: '#0d4a28' },
+  { image: '/building-commercial.png', title: 'Invest in Dessie',  subtitle: 'New 500-hectare industrial zone with tax incentives. Join 15,000+ businesses thriving here.',               tag: 'INVESTMENT', accent: '#92400E' },
+  { image: '/heritage-landscape.png',  title: 'Visit Dessie',      subtitle: 'Explore heritage sites, highland landscapes, and vibrant culture in the heart of Amhara Region.',           tag: 'TOURISM',    accent: '#0d4a28' },
 ]
 
 const cityLandmarks = [
@@ -324,9 +324,9 @@ const cabinetMembers = [
 ]
 
 const staticHomeNews = [
-  { id: 'static-1', title: 'DESSIE SMART CITY CONTROL CENTER LAUNCHED', date: 'Jul 12, 2025', category: 'Smart City', image: '/news-smart-city.png', excerpt: 'The new smart city monitoring center features a massive CCTV wall with real-time surveillance of the entire city — a major milestone in digital governance.' },
-  { id: 'static-2', title: 'MODERN ONE-STOP SERVICE CENTER OPENS FOR CITIZENS', date: 'Jul 10, 2025', category: 'News', image: '/news-meeting.png', excerpt: 'Dessie citizens can now access 40+ government services at a single modern center staffed with professional officers in uniform.' },
-  { id: 'static-3', title: 'NEW CITIZEN SERVICE HALL WITH INTEGRATED SERVICES', date: 'Jul 8, 2025', category: 'Infrastructure', image: '/news-infrastructure.png', excerpt: 'The state-of-the-art service hall integrates Ethiopost, telecom, banking, and government services under one elegant roof.' },
+  { id: 'static-1', title: 'DESSIE SMART CITY CONTROL CENTER LAUNCHED',          date: 'Jul 12, 2025', category: 'Smart City',     image: '/news-council-1.png',      excerpt: 'The new smart city monitoring center features real-time surveillance of the entire city — a major milestone in digital governance.' },
+  { id: 'static-2', title: 'MODERN ONE-STOP SERVICE CENTER OPENS FOR CITIZENS',  date: 'Jul 10, 2025', category: 'News',           image: '/dessie-service-counter.png', excerpt: 'Dessie citizens can now access 40+ government services at a single modern center staffed with professional officers in uniform.' },
+  { id: 'static-3', title: 'NEW CITIZEN SERVICE HALL WITH INTEGRATED SERVICES',  date: 'Jul 8, 2025',  category: 'Infrastructure', image: '/news-infrastructure.png', excerpt: 'The state-of-the-art service hall integrates Ethiopost, telecom, banking, and government services under one elegant roof.' },
   { id: 'static-4', title: 'ANNUAL DESSIE CULTURAL FESTIVAL DATES ANNOUNCED', date: 'Jun 25, 2025', category: 'Culture', image: '/news-culture.png', excerpt: 'The week-long festival will showcase traditional music, dance, crafts, and cuisine from the Amhara Region.' },
   { id: 'static-5', title: 'NEW CITY HOSPITAL WING INAUGURATED WITH 200 BEDS', date: 'Jun 20, 2025', category: 'Health', image: '/news-health.png', excerpt: 'The new wing features modern medical equipment, pediatric wards, and a 24/7 emergency department.' },
   { id: 'static-6', title: 'MODERN WATER TREATMENT PLANT BEGINS OPERATIONS', date: 'Jun 15, 2025', category: 'Infrastructure', image: '/news-infrastructure.png', excerpt: 'The new facility provides clean drinking water to an additional 100,000 residents across Dessie.' },
@@ -451,7 +451,7 @@ export default function HomePage() {
   const dynamicProjects = useMemo(() => {
     if (dbProjects && dbProjects.length > 0) {
       return dbProjects.filter((p: any) => p.approvalStatus === 'approved').map((p: any) => {
-        let img = '/project-smart-city.png'
+        let img = '/dessie-service-center.png'
         if (p.images) {
           try { const arr = JSON.parse(p.images); if (arr.length > 0) img = arr[0] } catch {}
         }
