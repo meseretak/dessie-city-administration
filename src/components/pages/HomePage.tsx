@@ -27,7 +27,8 @@ import {
   ChevronDown, ChevronLeft, ChevronRight, Users, Ruler, Landmark,
   Banknote, UserCheck, Factory, Route, CheckCircle, Mountain, Music,
   Star, CloudSun, Droplets, Wind, Sunrise, ArrowRight, Sparkles,
-  Clock, Gavel, Navigation, Phone, Building, Mail, Shield, Download, BookOpen, Scale, ClipboardList, Newspaper, Search, User, Share2, CalendarDays
+  Clock, Gavel, Navigation, Phone, Building, Mail, Shield, Download, BookOpen, Scale, ClipboardList, Newspaper, Search, User, Share2, CalendarDays,
+  Gem, Settings, Wheat
 } from 'lucide-react'
 
 /* ─────────────────── Animated Counter ─────────────────── */
@@ -645,181 +646,248 @@ export default function HomePage() {
 
   return (
     <main>
-      {/* ═══════════════════ 1. HERO IMAGE SLIDER ═══════════════════ */}
-      <section className="relative h-[52vh] sm:h-[60vh] overflow-hidden">
-        {/* Slides */}
+      {/* ═══════════════════════════════════════════════════════════
+           HERO — full-width image slider with centered overlay
+      ═══════════════════════════════════════════════════════════ */}
+      <section className="relative h-[56vh] sm:h-[64vh] lg:h-[68vh] overflow-hidden">
         <AnimatePresence>
           <motion.div
             key={currentSlide}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 1.2, ease: 'easeInOut' }}
+            transition={{ duration: 1.4, ease: 'easeInOut' }}
             className="absolute inset-0"
           >
             <motion.img
-              initial={{ scale: 1 }}
-              animate={{ scale: currentSlide === 0 ? 1.06 : 1.04 }}
-              transition={{ duration: currentSlide === 0 ? 12 : 6, ease: 'linear' }}
+              initial={{ scale: 1.04 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: currentSlide === 0 ? 12 : 7, ease: 'linear' }}
               src={heroSlidesDynamic[currentSlide]?.image}
               alt={`Dessie City Slide ${currentSlide + 1}`}
               className="w-full h-full object-cover"
             />
-            {/* Matching the screenshot: dark overlay, lighter in centre */}
-            <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/35 to-black/55" />
+            {/* Rich layered gradient — dark bottom, lighter top */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/40 to-black/20" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/10" />
           </motion.div>
         </AnimatePresence>
 
-        {/* ── Mayor welcome overlay (matches screenshot exactly) ── */}
-        <div className="relative z-10 h-full flex flex-col items-center justify-center px-4 text-center">
-          <motion.p
-            key={`tag-${currentSlide}`}
-            initial={{ opacity: 0, y: -10 }}
+        {/* Slide category badge */}
+        {heroSlidesDynamic[currentSlide]?.tag && (
+          <motion.div
+            key={`badge-${currentSlide}`}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            className="text-white/90 text-sm sm:text-base font-medium tracking-wide mb-3 drop-shadow"
+            transition={{ duration: 0.4, delay: 0.1 }}
+            className="absolute top-6 left-1/2 -translate-x-1/2 z-20"
           >
-            {currentSlide === 0 ? "Mayor's Welcome Message:" : (heroSlidesDynamic[currentSlide]?.tag || '')}
-          </motion.p>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#c8a415]/90 backdrop-blur-sm text-white text-[0.65rem] font-bold tracking-widest uppercase rounded-full shadow-lg">
+              <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+              {currentSlide === 0 ? "Mayor's Welcome Message" : heroSlidesDynamic[currentSlide].tag}
+            </span>
+          </motion.div>
+        )}
 
+        {/* Centred text overlay */}
+        <div className="relative z-10 h-full flex flex-col items-center justify-center px-6 text-center">
           <motion.h1
             key={`title-${currentSlide}`}
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.25 }}
-            className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-white drop-shadow-2xl max-w-4xl leading-tight"
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="text-2xl sm:text-[2.2rem] md:text-5xl font-black text-white drop-shadow-2xl max-w-4xl leading-tight tracking-tight"
+            style={{ textShadow: '0 2px 20px rgba(0,0,0,0.6)' }}
           >
             {currentSlide === 0
               ? 'Welcome to Dessie City Administration — The Capital of Heritage, Harmony, and Progress!'
               : heroSlidesDynamic[currentSlide]?.title}
           </motion.h1>
 
-          {currentSlide !== 0 && (
+          {currentSlide !== 0 && heroSlidesDynamic[currentSlide]?.subtitle && (
             <motion.p
               key={`sub-${currentSlide}`}
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.4 }}
-              className="mt-4 text-base sm:text-lg text-white/85 max-w-2xl drop-shadow font-light"
+              transition={{ duration: 0.7, delay: 0.38 }}
+              className="mt-4 text-sm sm:text-base md:text-lg text-white/80 max-w-2xl font-light leading-relaxed"
             >
-              {heroSlidesDynamic[currentSlide]?.subtitle}
+              {heroSlidesDynamic[currentSlide].subtitle}
             </motion.p>
           )}
 
-          {/* Gold CTA button matching screenshot */}
+          {/* CTA */}
           <motion.div
             key={`cta-${currentSlide}`}
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.5 }}
-            className="mt-7"
+            className="mt-8 flex flex-col sm:flex-row gap-3 items-center"
           >
             <button
               onClick={() => navigateTo('services')}
-              className="inline-flex items-center gap-2 px-8 py-3 rounded bg-[#c8a415] hover:bg-[#b8940f] text-white font-semibold text-sm tracking-wide shadow-lg transition-all hover:shadow-xl hover:scale-105 active:scale-100"
+              className="inline-flex items-center gap-2 px-7 py-3 rounded-lg bg-[#c8a415] hover:bg-[#b8940f] text-white font-bold text-sm tracking-wide shadow-xl transition-all duration-200 hover:shadow-2xl hover:-translate-y-0.5 active:translate-y-0"
             >
+              <Settings className="w-4 h-4" />
               Explore Mesob Digital Services
+            </button>
+            <button
+              onClick={() => navigateTo('about')}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white font-semibold text-sm border border-white/30 transition-all duration-200"
+            >
+              Learn More
             </button>
           </motion.div>
         </div>
 
-        {/* Arrow navigation */}
-        <button
-          onClick={prevSlide}
-          className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/25 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/45 transition-colors"
-          aria-label="Previous slide"
-        >
+        {/* Arrow controls */}
+        <button onClick={prevSlide} aria-label="Previous"
+          className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/30 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/50 transition-all hover:scale-110">
           <ChevronLeft className="w-5 h-5" />
         </button>
-        <button
-          onClick={nextSlide}
-          className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/25 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/45 transition-colors"
-          aria-label="Next slide"
-        >
+        <button onClick={nextSlide} aria-label="Next"
+          className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/30 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/50 transition-all hover:scale-110">
           <ChevronRight className="w-5 h-5" />
         </button>
 
         {/* Dot indicators */}
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-1.5">
+        <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5">
           {heroSlidesDynamic.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => goToSlide(i)}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                i === currentSlide ? 'bg-[#c8a415] w-7' : 'bg-white/50 hover:bg-white/70 w-2'
+            <button key={i} onClick={() => goToSlide(i)} aria-label={`Slide ${i + 1}`}
+              className={`rounded-full transition-all duration-300 ${
+                i === currentSlide ? 'bg-[#c8a415] w-8 h-2' : 'bg-white/40 hover:bg-white/60 w-2 h-2'
               }`}
-              aria-label={`Go to slide ${i + 1}`}
             />
           ))}
         </div>
+
+        {/* Slide counter */}
+        <div className="absolute bottom-5 right-5 z-20 text-white/50 text-xs font-mono hidden sm:block">
+          {String(currentSlide + 1).padStart(2, '0')} / {String(heroSlidesDynamic.length).padStart(2, '0')}
+        </div>
       </section>
 
-      {/* ═══════════════════ 2. QUICK-ACCESS CARDS (matches screenshot 4-column row) ═══════════════════ */}
-      <section className="bg-white border-b border-gray-200 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-gray-200">
+      {/* ═══════════════════════════════════════════════════════════
+           QUICK-ACCESS 4-COLUMN CARDS
+      ═══════════════════════════════════════════════════════════ */}
+      <section className="bg-white shadow-md border-b border-gray-200">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
 
-            {/* Card 1: Access Public Services */}
-            <div className="p-6 hover:bg-gray-50 transition-colors cursor-pointer group" onClick={() => navigateTo('services')}>
-              <h3 className="font-bold text-[#1a2744] text-base mb-0.5 group-hover:text-[#1a6b3c] transition-colors">Access Public Services</h3>
-              <p className="text-xs text-gray-500 mb-4">Mesob Portal</p>
-              <div className="grid grid-cols-2 gap-x-4 gap-y-3">
+            {/* ── Card 1: Public Services ── */}
+            <div
+              onClick={() => navigateTo('services')}
+              className="relative group cursor-pointer p-6 border-r border-b lg:border-b-0 border-gray-100 hover:bg-[#f0fdf4] transition-all duration-200 overflow-hidden"
+            >
+              {/* Top colour accent */}
+              <div className="absolute top-0 left-0 right-0 h-1 bg-[#0d4a28] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+              <div className="flex items-center gap-2 mb-1">
+                <div className="w-8 h-8 rounded-lg bg-[#0d4a28]/10 flex items-center justify-center group-hover:bg-[#0d4a28] transition-colors">
+                  <Settings className="w-4 h-4 text-[#0d4a28] group-hover:text-white transition-colors" />
+                </div>
+                <h3 className="font-bold text-[#1a2744] text-sm group-hover:text-[#0d4a28] transition-colors">Access Public Services</h3>
+              </div>
+              <p className="text-[0.7rem] text-gray-400 mb-4 pl-10">Mesob Portal</p>
+              <div className="grid grid-cols-2 gap-3">
                 {[
-                  { icon: Users, label: 'Resident ID' },
-                  { icon: Briefcase, label: 'Business Licensing' },
-                  { icon: MapPin, label: 'Land Administration' },
-                  { icon: ClipboardList, label: 'Track Case' },
+                  { icon: Users,         label: 'Resident ID'       },
+                  { icon: Briefcase,     label: 'Business Licensing' },
+                  { icon: MapPin,        label: 'Land Administration'},
+                  { icon: ClipboardList, label: 'Track Case'         },
                 ].map(({ icon: Icon, label }) => (
-                  <div key={label} className="flex flex-col items-center gap-1 text-center">
-                    <div className="w-10 h-10 rounded border border-gray-200 bg-gray-50 flex items-center justify-center group-hover:border-[#1a6b3c]/30 transition-colors">
-                      <Icon className="w-4.5 h-4.5 text-[#1a2744]" />
-                    </div>
-                    <span className="text-[0.68rem] text-gray-600 leading-tight">{label}</span>
+                  <div key={label} className="flex flex-col items-center gap-1.5 text-center p-2 rounded-lg bg-gray-50 group-hover:bg-white border border-transparent group-hover:border-[#0d4a28]/15 transition-all">
+                    <Icon className="w-5 h-5 text-[#0d4a28]/70" />
+                    <span className="text-[0.65rem] text-gray-600 leading-tight font-medium">{label}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Card 2: Invest in Dessie */}
-            <div className="p-6 hover:bg-gray-50 transition-colors cursor-pointer group" onClick={() => navigateTo('projects')}>
-              <h3 className="font-bold text-[#1a2744] text-base mb-0.5 group-hover:text-[#1a6b3c] transition-colors">Invest in Dessie</h3>
-              <p className="text-xs text-gray-500 mb-4">Sectors</p>
-              <ul className="space-y-2">
-                {['Manufacturing', 'Agro-Processing', 'Real Estate', 'Opal Trade'].map((item) => (
-                  <li key={item} className="flex items-center gap-2 text-sm text-gray-700">
-                    <span className="text-[#c8a415] text-base leading-none">◆</span>
-                    {item}
+            {/* ── Card 2: Invest in Dessie ── */}
+            <div
+              onClick={() => navigateTo('projects')}
+              className="relative group cursor-pointer p-6 border-r border-b lg:border-b-0 border-gray-100 hover:bg-[#fffbeb] transition-all duration-200 overflow-hidden"
+            >
+              <div className="absolute top-0 left-0 right-0 h-1 bg-[#c8a415] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+              <div className="flex items-center gap-2 mb-1">
+                <div className="w-8 h-8 rounded-lg bg-[#c8a415]/15 flex items-center justify-center group-hover:bg-[#c8a415] transition-colors">
+                  <Landmark className="w-4 h-4 text-[#c8a415] group-hover:text-white transition-colors" />
+                </div>
+                <h3 className="font-bold text-[#1a2744] text-sm group-hover:text-[#c8a415] transition-colors">Invest in Dessie</h3>
+              </div>
+              <p className="text-[0.7rem] text-gray-400 mb-4 pl-10">Sectors</p>
+              <ul className="space-y-2.5">
+                {[
+                  { label: 'Manufacturing',   icon: Factory   },
+                  { label: 'Agro-Processing', icon: Wheat     },
+                  { label: 'Real Estate',     icon: Building  },
+                  { label: 'Opal Trade',      icon: Gem       },
+                ].map(({ label, icon: Icon }) => (
+                  <li key={label} className="flex items-center gap-2.5 text-sm text-gray-700 group-hover:text-[#1a2744]">
+                    <div className="w-6 h-6 rounded bg-[#c8a415]/10 flex items-center justify-center shrink-0">
+                      <Icon className="w-3 h-3 text-[#c8a415]" />
+                    </div>
+                    {label}
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Card 3: Discover Dessie Tourism */}
-            <div className="p-6 hover:bg-gray-50 transition-colors cursor-pointer group" onClick={() => navigateTo('tourism')}>
-              <h3 className="font-bold text-[#1a2744] text-base mb-0.5 group-hover:text-[#1a6b3c] transition-colors">Discover Dessie Tourism</h3>
-              <p className="text-xs text-gray-500 mb-4">Highlights</p>
-              <ul className="space-y-2">
-                {['Interfaith Heritage Sites', 'Lakes & Eco-Tourism', 'Wollo Cultural Center'].map((item) => (
-                  <li key={item} className="flex items-center gap-2 text-sm text-gray-700">
-                    <span className="text-[#c8a415] text-base leading-none">◆</span>
-                    {item}
+            {/* ── Card 3: Tourism ── */}
+            <div
+              onClick={() => navigateTo('tourism')}
+              className="relative group cursor-pointer p-6 border-r border-b lg:border-b-0 border-gray-100 hover:bg-[#f0f9ff] transition-all duration-200 overflow-hidden"
+            >
+              <div className="absolute top-0 left-0 right-0 h-1 bg-[#0ea5e9] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+              <div className="flex items-center gap-2 mb-1">
+                <div className="w-8 h-8 rounded-lg bg-[#0ea5e9]/10 flex items-center justify-center group-hover:bg-[#0ea5e9] transition-colors">
+                  <Mountain className="w-4 h-4 text-[#0ea5e9] group-hover:text-white transition-colors" />
+                </div>
+                <h3 className="font-bold text-[#1a2744] text-sm group-hover:text-[#0ea5e9] transition-colors">Discover Dessie Tourism</h3>
+              </div>
+              <p className="text-[0.7rem] text-gray-400 mb-4 pl-10">Highlights</p>
+              <ul className="space-y-2.5">
+                {[
+                  { label: 'Interfaith Heritage Sites', icon: Landmark   },
+                  { label: 'Lakes & Eco-Tourism',       icon: Droplets   },
+                  { label: 'Wollo Cultural Center',     icon: Music      },
+                ].map(({ label, icon: Icon }) => (
+                  <li key={label} className="flex items-center gap-2.5 text-sm text-gray-700">
+                    <div className="w-6 h-6 rounded bg-[#0ea5e9]/10 flex items-center justify-center shrink-0">
+                      <Icon className="w-3 h-3 text-[#0ea5e9]" />
+                    </div>
+                    {label}
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Card 4: Latest News & Updates */}
-            <div className="p-6 hover:bg-gray-50 transition-colors cursor-pointer group" onClick={() => navigateTo('news')}>
-              <h3 className="font-bold text-[#1a2744] text-base mb-4 group-hover:text-[#1a6b3c] transition-colors">Latest News & Updates</h3>
+            {/* ── Card 4: Latest News ── */}
+            <div
+              onClick={() => navigateTo('news')}
+              className="relative group cursor-pointer p-6 hover:bg-[#faf5ff] transition-all duration-200 overflow-hidden"
+            >
+              <div className="absolute top-0 left-0 right-0 h-1 bg-[#7c3aed] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+              <div className="flex items-center gap-2 mb-1">
+                <div className="w-8 h-8 rounded-lg bg-[#7c3aed]/10 flex items-center justify-center group-hover:bg-[#7c3aed] transition-colors">
+                  <Newspaper className="w-4 h-4 text-[#7c3aed] group-hover:text-white transition-colors" />
+                </div>
+                <h3 className="font-bold text-[#1a2744] text-sm group-hover:text-[#7c3aed] transition-colors">Latest News & Updates</h3>
+              </div>
+              <p className="text-[0.7rem] text-gray-400 mb-4 pl-10">Recent headlines</p>
               <ul className="space-y-3">
                 {homeNews.slice(0, 2).map((item) => (
-                  <li key={item.id} className="border-b border-gray-100 pb-3 last:border-0 last:pb-0">
-                    <p className="text-sm text-gray-800 font-medium leading-snug line-clamp-2 group-hover:text-[#1a2744]">
-                      {item.title.length > 60 ? item.title.slice(0, 57) + '…' : item.title}
+                  <li key={item.id} className="flex gap-2.5 pb-3 border-b border-gray-100 last:border-0 last:pb-0">
+                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#7c3aed] shrink-0" />
+                    <p className="text-xs text-gray-700 font-medium leading-snug line-clamp-2">
+                      {item.title.length > 70 ? item.title.slice(0, 68) + '…' : item.title}
                     </p>
                   </li>
                 ))}
               </ul>
+              <div className="mt-3 text-[0.7rem] text-[#7c3aed] font-semibold flex items-center gap-1 group-hover:gap-2 transition-all">
+                View all news <ArrowRight className="w-3 h-3" />
+              </div>
             </div>
 
           </div>
