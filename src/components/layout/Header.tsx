@@ -52,7 +52,30 @@ const megaMenuData: Record<string, {
       }
     ]
   },
-  'Public Services': {
+  'Mayor': {
+    featured: { title: "Mayor's Office", desc: "Leadership, vision and administration of Dessie City — serving 450,000+ citizens.", img: '/mayor-photo.png', href: '/mayor' },
+    sections: [
+      {
+        heading: 'Leadership', color: '#c8a415',
+        items: [
+          { icon: Crown,      label: "Mayor's Profile",   desc: 'Office of the Mayor',          href: '/mayor'        },
+          { icon: Users,      label: 'Cabinet Members',   desc: 'City administration team',     href: '/cabinet'      },
+          { icon: Building,   label: 'City Structure',    desc: 'Organisational chart',          href: '/structure'    },
+          { icon: Shield,     label: 'Transparency',      desc: 'Open government & accountability', href: '/transparency' },
+        ]
+      },
+      {
+        heading: 'Governance', color: '#0d4a28',
+        items: [
+          { icon: Monitor,    label: 'Smart City',        desc: 'Digital transformation 2025',   href: '/smart-city'   },
+          { icon: TrendingUp, label: 'City Projects',     desc: 'Development & infrastructure',  href: '/projects'     },
+          { icon: Globe,      label: 'City Vision',       desc: '5-Year development roadmap',    href: '/about'        },
+          { icon: FileText,   label: 'Annual Reports',    desc: 'City performance reports',      href: '/transparency' },
+        ]
+      }
+    ]
+  },
+  'Public Services (Mesob)': {
     featured: { title: 'Mesob Portal', desc: 'Access 40+ government services online — from your home.', img: '/dessie-service-center.png', href: '/services' },
     sections: [
       {
@@ -235,13 +258,14 @@ export default function Header({ navItems }: { navItems: NavItem[] }) {
   };
 
   const primaryNavItems = [
-    { id: 'home',     label: 'Home'              },
-    { id: 'about',    label: 'About Dessie'       },
-    { id: 'services', label: 'Public Services'    },
-    { id: 'projects', label: 'Investment & Trade' },
-    { id: 'tourism',  label: 'Tourism'            },
-    { id: 'news',     label: 'Media'              },
-    { id: 'contact',  label: 'Contact'            },
+    { id: 'home',     label: 'Home'                        },
+    { id: 'about',    label: 'About Dessie'                },
+    { id: 'mayor',    label: 'Mayor'                       },
+    { id: 'services', label: 'Public Services (Mesob)'     },
+    { id: 'projects', label: 'Investment & Trade'          },
+    { id: 'tourism',  label: 'Tourism'                     },
+    { id: 'news',     label: 'Media'                       },
+    { id: 'contact',  label: 'Contact'                     },
   ];
 
   return (
