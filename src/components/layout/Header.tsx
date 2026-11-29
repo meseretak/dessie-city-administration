@@ -30,47 +30,47 @@ const megaMenuData: Record<string, {
     sections: []
   },
   'About Dessie': {
-    featured: { title: 'Discover Dessie', desc: 'The capital of South Wollo Zone — a city of heritage, culture and progress.', img: '/dessie-city-hall.png', href: '/about' },
+    featured: { title: 'Discover Dessie', desc: 'Capital of South Wollo — a highland city of heritage, culture and 450,000+ residents.', img: '/dessie-city-hall.png', href: '/about' },
     sections: [
       {
-        heading: 'City Overview', color: '#0d4a28',
+        heading: 'The City', color: '#0d4a28',
         items: [
-          { icon: Globe,        label: 'About the City',       desc: 'History, geography & demographics', href: '/about' },
-          { icon: Landmark,     label: 'City Landmarks',       desc: 'Iconic buildings & heritage sites',  href: '/about#landmarks' },
-          { icon: TrendingUp,   label: 'City Development',     desc: 'Growth plans & urban renewal',       href: '/projects' },
-          { icon: Monitor,      label: 'Smart City',           desc: 'Digital transformation initiative',  href: '/smart-city' },
+          { icon: Globe,        label: 'City Overview',        desc: 'History, geography & population',    href: '/about'           },
+          { icon: Landmark,     label: 'Heritage Sites',       desc: 'Fortresses, churches & landmarks',   href: '/tourism'         },
+          { icon: Mountain,     label: 'Geography',            desc: 'Highlands, rivers & landscape',      href: '/about'           },
+          { icon: BookOpen,     label: 'City History',         desc: 'From imperial era to today',         href: '/about'           },
         ]
       },
       {
-        heading: 'Leadership', color: '#c8a415',
+        heading: 'Economy & Growth', color: '#c8a415',
         items: [
-          { icon: Crown,        label: "Mayor's Profile",      desc: 'Office of the Mayor',                href: '/mayor' },
-          { icon: Users,        label: 'Cabinet Members',      desc: 'City administration team',           href: '/cabinet' },
-          { icon: Building,     label: 'City Structure',       desc: 'Organisational chart',               href: '/structure' },
-          { icon: Shield,       label: 'Transparency',         desc: 'Open government data',               href: '/transparency' },
+          { icon: TrendingUp,   label: 'City Development',     desc: 'Urban renewal & infrastructure',     href: '/projects'        },
+          { icon: Factory,      label: 'Industry & Trade',     desc: 'Industrial zone & commerce',         href: '/projects'        },
+          { icon: Globe,        label: 'Demographics',         desc: 'Population & social data',           href: '/about'           },
+          { icon: Monitor,      label: 'Smart City Initiative',desc: 'Digital transformation 2025',        href: '/smart-city'      },
         ]
       }
     ]
   },
   'Mayor': {
-    featured: { title: "Mayor's Office", desc: "Leadership, vision and administration of Dessie City — serving 450,000+ citizens.", img: '/mayor-photo.png', href: '/mayor' },
+    featured: { title: "Mayor's Office", desc: "Hon. Samuel Mollalign leads Dessie's vision for heritage, harmony and progress.", img: '/mayor-photo.png', href: '/mayor' },
     sections: [
       {
-        heading: 'Leadership', color: '#c8a415',
+        heading: 'Office of the Mayor', color: '#c8a415',
         items: [
-          { icon: Crown,      label: "Mayor's Profile",   desc: 'Office of the Mayor',          href: '/mayor'        },
-          { icon: Users,      label: 'Cabinet Members',   desc: 'City administration team',     href: '/cabinet'      },
-          { icon: Building,   label: 'City Structure',    desc: 'Organisational chart',          href: '/structure'    },
-          { icon: Shield,     label: 'Transparency',      desc: 'Open government & accountability', href: '/transparency' },
+          { icon: Crown,        label: "Mayor's Profile",      desc: 'Biography, vision & mandate',        href: '/mayor'           },
+          { icon: Mic,          label: "Mayor's Message",      desc: 'Official statement to citizens',     href: '/mayor'           },
+          { icon: Users,        label: 'Cabinet Members',      desc: 'All bureau heads & officials',       href: '/cabinet'         },
+          { icon: Building,     label: 'City Structure',       desc: 'Org chart & departments',            href: '/structure'       },
         ]
       },
       {
-        heading: 'Governance', color: '#0d4a28',
+        heading: 'Administration', color: '#0d4a28',
         items: [
-          { icon: Monitor,    label: 'Smart City',        desc: 'Digital transformation 2025',   href: '/smart-city'   },
-          { icon: TrendingUp, label: 'City Projects',     desc: 'Development & infrastructure',  href: '/projects'     },
-          { icon: Globe,      label: 'City Vision',       desc: '5-Year development roadmap',    href: '/about'        },
-          { icon: FileText,   label: 'Annual Reports',    desc: 'City performance reports',      href: '/transparency' },
+          { icon: Shield,       label: 'Transparency',         desc: 'Open data & accountability',         href: '/transparency'    },
+          { icon: FileText,     label: 'Annual Reports',       desc: 'Performance & budget reports',       href: '/transparency'    },
+          { icon: Bell,         label: 'Announcements',        desc: 'Official city notices',              href: '/announcements'   },
+          { icon: Gavel,        label: 'City Policies',        desc: 'Regulations & proclamations',        href: '/transparency'    },
         ]
       }
     ]
