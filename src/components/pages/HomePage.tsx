@@ -28,7 +28,7 @@ import {
   Banknote, UserCheck, Factory, Route, CheckCircle, Mountain, Music,
   Star, CloudSun, Droplets, Wind, Sunrise, ArrowRight, Sparkles,
   Clock, Gavel, Navigation, Phone, Building, Mail, Shield, Download, BookOpen, Scale, ClipboardList, Newspaper, Search, User, Share2, CalendarDays,
-  Gem, Settings, Wheat
+  Gem, Settings, Wheat, Globe, ChevronUp, TrendingUp, Award, X as XIcon
 } from 'lucide-react'
 
 /* ─────────────────── Animated Counter ─────────────────── */
@@ -517,6 +517,27 @@ export default function HomePage() {
   const [email, setEmail] = useState('')
   const [subscribing, setSubscribing] = useState(false)
 
+  /* ── Quick-card active panel ── */
+  const [activePanel, setActivePanel] = useState<'services' | 'invest' | 'tourism' | 'news' | null>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+
+  /* ── Back to top ── */
+  const [showBackTop, setShowBackTop] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setShowBackTop(window.scrollY > 400)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  const togglePanel = (panel: 'services' | 'invest' | 'tourism' | 'news') => {
+    if (activePanel === panel) {
+      setActivePanel(null)
+    } else {
+      setActivePanel(panel)
+      setTimeout(() => panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80)
+    }
+  }
+
   /* ── Fetch jobs & bids ── */
   useEffect(() => {
     Promise.all([
@@ -768,62 +789,92 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-           QUICK-ACCESS 4-COLUMN CARDS
+           STATS COUNTER BAR
       ═══════════════════════════════════════════════════════════ */}
-      <section className="bg-white shadow-md border-b border-gray-200">
+      <section className="bg-[#1a2744] text-white py-5 border-b-4 border-[#c8a415]">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 divide-x divide-white/10">
+            {[
+              { value: 450000, suffix: '+', label: 'Population',       icon: Users       },
+              { value: 40,     suffix: '+', label: 'City Services',    icon: Settings    },
+              { value: 12,     suffix: '',  label: 'Kebeles',          icon: MapPin      },
+              { value: 254,    suffix: ' km²', label: 'City Area',    icon: Globe       },
+            ].map(({ value, suffix, label, icon: Icon }) => (
+              <div key={label} className="flex items-center gap-3 px-4 first:pl-0">
+                <div className="w-10 h-10 rounded-xl bg-[#c8a415]/15 flex items-center justify-center shrink-0">
+                  <Icon className="w-5 h-5 text-[#c8a415]" />
+                </div>
+                <div>
+                  <div className="text-xl font-black text-white leading-none">
+                    <AnimatedCounter value={value} suffix={suffix} />
+                  </div>
+                  <div className="text-[0.68rem] text-white/50 font-medium mt-0.5">{label}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════
+           QUICK-ACCESS 4-COLUMN CARDS + INLINE SERVICE PANEL
+      ═══════════════════════════════════════════════════════════ */}
+      <section className="bg-white shadow-md border-b-2 border-gray-100">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
 
             {/* ── Card 1: Public Services ── */}
             <div
-              onClick={() => navigateTo('services')}
-              className="relative group cursor-pointer p-6 border-r border-b lg:border-b-0 border-gray-100 hover:bg-[#f0fdf4] transition-all duration-200 overflow-hidden"
+              onClick={() => togglePanel('services')}
+              className={`relative group cursor-pointer p-6 border-r border-b lg:border-b-0 border-gray-100 transition-all duration-200 overflow-hidden ${activePanel === 'services' ? 'bg-[#f0fdf4]' : 'hover:bg-[#f0fdf4]'}`}
             >
-              {/* Top colour accent */}
-              <div className="absolute top-0 left-0 right-0 h-1 bg-[#0d4a28] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+              <div className={`absolute top-0 left-0 right-0 h-1 bg-[#0d4a28] transition-transform duration-300 origin-left ${activePanel === 'services' ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`} />
               <div className="flex items-center gap-2 mb-1">
-                <div className="w-8 h-8 rounded-lg bg-[#0d4a28]/10 flex items-center justify-center group-hover:bg-[#0d4a28] transition-colors">
-                  <Settings className="w-4 h-4 text-[#0d4a28] group-hover:text-white transition-colors" />
+                <div className={`w-9 h-9 rounded-lg flex items-center justify-center transition-colors ${activePanel === 'services' ? 'bg-[#0d4a28]' : 'bg-[#0d4a28]/10 group-hover:bg-[#0d4a28]'}`}>
+                  <Settings className={`w-4 h-4 transition-colors ${activePanel === 'services' ? 'text-white' : 'text-[#0d4a28] group-hover:text-white'}`} />
                 </div>
-                <h3 className="font-bold text-[#1a2744] text-sm group-hover:text-[#0d4a28] transition-colors">Access Public Services</h3>
+                <h3 className={`font-bold text-sm transition-colors ${activePanel === 'services' ? 'text-[#0d4a28]' : 'text-[#1a2744] group-hover:text-[#0d4a28]'}`}>Access Public Services</h3>
               </div>
-              <p className="text-[0.7rem] text-gray-400 mb-4 pl-10">Mesob Portal</p>
-              <div className="grid grid-cols-2 gap-3">
+              <p className="text-[0.7rem] text-gray-400 mb-4 pl-11">Mesob Portal</p>
+              <div className="grid grid-cols-2 gap-2.5">
                 {[
-                  { icon: Users,         label: 'Resident ID'       },
-                  { icon: Briefcase,     label: 'Business Licensing' },
-                  { icon: MapPin,        label: 'Land Administration'},
-                  { icon: ClipboardList, label: 'Track Case'         },
+                  { icon: Users,         label: 'Resident ID'        },
+                  { icon: Briefcase,     label: 'Business Licensing'  },
+                  { icon: MapPin,        label: 'Land Administration' },
+                  { icon: ClipboardList, label: 'Track Case'          },
                 ].map(({ icon: Icon, label }) => (
-                  <div key={label} className="flex flex-col items-center gap-1.5 text-center p-2 rounded-lg bg-gray-50 group-hover:bg-white border border-transparent group-hover:border-[#0d4a28]/15 transition-all">
+                  <div key={label} className={`flex flex-col items-center gap-1.5 text-center p-2 rounded-lg border transition-all ${activePanel === 'services' ? 'bg-white border-[#0d4a28]/20' : 'bg-gray-50 border-transparent group-hover:bg-white group-hover:border-[#0d4a28]/15'}`}>
                     <Icon className="w-5 h-5 text-[#0d4a28]/70" />
-                    <span className="text-[0.65rem] text-gray-600 leading-tight font-medium">{label}</span>
+                    <span className="text-[0.63rem] text-gray-600 leading-tight font-medium">{label}</span>
                   </div>
                 ))}
+              </div>
+              <div className="mt-3 flex items-center gap-1 text-[0.7rem] font-semibold text-[#0d4a28]">
+                {activePanel === 'services' ? <><XIcon className="w-3 h-3" /> Close</> : <><ArrowRight className="w-3 h-3" /> Explore</>}
               </div>
             </div>
 
             {/* ── Card 2: Invest in Dessie ── */}
             <div
-              onClick={() => navigateTo('projects')}
-              className="relative group cursor-pointer p-6 border-r border-b lg:border-b-0 border-gray-100 hover:bg-[#fffbeb] transition-all duration-200 overflow-hidden"
+              onClick={() => togglePanel('invest')}
+              className={`relative group cursor-pointer p-6 border-r border-b lg:border-b-0 border-gray-100 transition-all duration-200 overflow-hidden ${activePanel === 'invest' ? 'bg-[#fffbeb]' : 'hover:bg-[#fffbeb]'}`}
             >
-              <div className="absolute top-0 left-0 right-0 h-1 bg-[#c8a415] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+              <div className={`absolute top-0 left-0 right-0 h-1 bg-[#c8a415] transition-transform duration-300 origin-left ${activePanel === 'invest' ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`} />
               <div className="flex items-center gap-2 mb-1">
-                <div className="w-8 h-8 rounded-lg bg-[#c8a415]/15 flex items-center justify-center group-hover:bg-[#c8a415] transition-colors">
-                  <Landmark className="w-4 h-4 text-[#c8a415] group-hover:text-white transition-colors" />
+                <div className={`w-9 h-9 rounded-lg flex items-center justify-center transition-colors ${activePanel === 'invest' ? 'bg-[#c8a415]' : 'bg-[#c8a415]/15 group-hover:bg-[#c8a415]'}`}>
+                  <Landmark className={`w-4 h-4 transition-colors ${activePanel === 'invest' ? 'text-white' : 'text-[#c8a415] group-hover:text-white'}`} />
                 </div>
-                <h3 className="font-bold text-[#1a2744] text-sm group-hover:text-[#c8a415] transition-colors">Invest in Dessie</h3>
+                <h3 className={`font-bold text-sm transition-colors ${activePanel === 'invest' ? 'text-[#c8a415]' : 'text-[#1a2744] group-hover:text-[#c8a415]'}`}>Invest in Dessie</h3>
               </div>
-              <p className="text-[0.7rem] text-gray-400 mb-4 pl-10">Sectors</p>
+              <p className="text-[0.7rem] text-gray-400 mb-4 pl-11">Sectors</p>
               <ul className="space-y-2.5">
                 {[
-                  { label: 'Manufacturing',   icon: Factory   },
-                  { label: 'Agro-Processing', icon: Wheat     },
-                  { label: 'Real Estate',     icon: Building  },
-                  { label: 'Opal Trade',      icon: Gem       },
+                  { label: 'Manufacturing',    icon: Factory   },
+                  { label: 'Agro-Processing',  icon: Wheat     },
+                  { label: 'Real Estate',      icon: Building  },
+                  { label: 'Opal Trade',       icon: Gem       },
                 ].map(({ label, icon: Icon }) => (
-                  <li key={label} className="flex items-center gap-2.5 text-sm text-gray-700 group-hover:text-[#1a2744]">
+                  <li key={label} className="flex items-center gap-2.5 text-sm text-gray-700">
                     <div className="w-6 h-6 rounded bg-[#c8a415]/10 flex items-center justify-center shrink-0">
                       <Icon className="w-3 h-3 text-[#c8a415]" />
                     </div>
@@ -831,21 +882,24 @@ export default function HomePage() {
                   </li>
                 ))}
               </ul>
+              <div className="mt-3 flex items-center gap-1 text-[0.7rem] font-semibold text-[#c8a415]">
+                {activePanel === 'invest' ? <><XIcon className="w-3 h-3" /> Close</> : <><ArrowRight className="w-3 h-3" /> Learn more</>}
+              </div>
             </div>
 
             {/* ── Card 3: Tourism ── */}
             <div
-              onClick={() => navigateTo('tourism')}
-              className="relative group cursor-pointer p-6 border-r border-b lg:border-b-0 border-gray-100 hover:bg-[#f0f9ff] transition-all duration-200 overflow-hidden"
+              onClick={() => togglePanel('tourism')}
+              className={`relative group cursor-pointer p-6 border-r border-b lg:border-b-0 border-gray-100 transition-all duration-200 overflow-hidden ${activePanel === 'tourism' ? 'bg-[#f0f9ff]' : 'hover:bg-[#f0f9ff]'}`}
             >
-              <div className="absolute top-0 left-0 right-0 h-1 bg-[#0ea5e9] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+              <div className={`absolute top-0 left-0 right-0 h-1 bg-[#0ea5e9] transition-transform duration-300 origin-left ${activePanel === 'tourism' ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`} />
               <div className="flex items-center gap-2 mb-1">
-                <div className="w-8 h-8 rounded-lg bg-[#0ea5e9]/10 flex items-center justify-center group-hover:bg-[#0ea5e9] transition-colors">
-                  <Mountain className="w-4 h-4 text-[#0ea5e9] group-hover:text-white transition-colors" />
+                <div className={`w-9 h-9 rounded-lg flex items-center justify-center transition-colors ${activePanel === 'tourism' ? 'bg-[#0ea5e9]' : 'bg-[#0ea5e9]/10 group-hover:bg-[#0ea5e9]'}`}>
+                  <Mountain className={`w-4 h-4 transition-colors ${activePanel === 'tourism' ? 'text-white' : 'text-[#0ea5e9] group-hover:text-white'}`} />
                 </div>
-                <h3 className="font-bold text-[#1a2744] text-sm group-hover:text-[#0ea5e9] transition-colors">Discover Dessie Tourism</h3>
+                <h3 className={`font-bold text-sm transition-colors ${activePanel === 'tourism' ? 'text-[#0ea5e9]' : 'text-[#1a2744] group-hover:text-[#0ea5e9]'}`}>Discover Dessie Tourism</h3>
               </div>
-              <p className="text-[0.7rem] text-gray-400 mb-4 pl-10">Highlights</p>
+              <p className="text-[0.7rem] text-gray-400 mb-4 pl-11">Highlights</p>
               <ul className="space-y-2.5">
                 {[
                   { label: 'Interfaith Heritage Sites', icon: Landmark   },
@@ -860,39 +914,238 @@ export default function HomePage() {
                   </li>
                 ))}
               </ul>
+              <div className="mt-3 flex items-center gap-1 text-[0.7rem] font-semibold text-[#0ea5e9]">
+                {activePanel === 'tourism' ? <><XIcon className="w-3 h-3" /> Close</> : <><ArrowRight className="w-3 h-3" /> Explore</>}
+              </div>
             </div>
 
             {/* ── Card 4: Latest News ── */}
             <div
-              onClick={() => navigateTo('news')}
-              className="relative group cursor-pointer p-6 hover:bg-[#faf5ff] transition-all duration-200 overflow-hidden"
+              onClick={() => togglePanel('news')}
+              className={`relative group cursor-pointer p-6 transition-all duration-200 overflow-hidden ${activePanel === 'news' ? 'bg-[#faf5ff]' : 'hover:bg-[#faf5ff]'}`}
             >
-              <div className="absolute top-0 left-0 right-0 h-1 bg-[#7c3aed] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+              <div className={`absolute top-0 left-0 right-0 h-1 bg-[#7c3aed] transition-transform duration-300 origin-left ${activePanel === 'news' ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`} />
               <div className="flex items-center gap-2 mb-1">
-                <div className="w-8 h-8 rounded-lg bg-[#7c3aed]/10 flex items-center justify-center group-hover:bg-[#7c3aed] transition-colors">
-                  <Newspaper className="w-4 h-4 text-[#7c3aed] group-hover:text-white transition-colors" />
+                <div className={`w-9 h-9 rounded-lg flex items-center justify-center transition-colors ${activePanel === 'news' ? 'bg-[#7c3aed]' : 'bg-[#7c3aed]/10 group-hover:bg-[#7c3aed]'}`}>
+                  <Newspaper className={`w-4 h-4 transition-colors ${activePanel === 'news' ? 'text-white' : 'text-[#7c3aed] group-hover:text-white'}`} />
                 </div>
-                <h3 className="font-bold text-[#1a2744] text-sm group-hover:text-[#7c3aed] transition-colors">Latest News & Updates</h3>
+                <h3 className={`font-bold text-sm transition-colors ${activePanel === 'news' ? 'text-[#7c3aed]' : 'text-[#1a2744] group-hover:text-[#7c3aed]'}`}>Latest News & Updates</h3>
               </div>
-              <p className="text-[0.7rem] text-gray-400 mb-4 pl-10">Recent headlines</p>
+              <p className="text-[0.7rem] text-gray-400 mb-4 pl-11">Recent headlines</p>
               <ul className="space-y-3">
                 {homeNews.slice(0, 2).map((item) => (
                   <li key={item.id} className="flex gap-2.5 pb-3 border-b border-gray-100 last:border-0 last:pb-0">
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#7c3aed] shrink-0" />
+                    <span className="mt-1 w-1.5 h-1.5 rounded-full bg-[#7c3aed] shrink-0" />
                     <p className="text-xs text-gray-700 font-medium leading-snug line-clamp-2">
                       {item.title.length > 70 ? item.title.slice(0, 68) + '…' : item.title}
                     </p>
                   </li>
                 ))}
               </ul>
-              <div className="mt-3 text-[0.7rem] text-[#7c3aed] font-semibold flex items-center gap-1 group-hover:gap-2 transition-all">
-                View all news <ArrowRight className="w-3 h-3" />
+              <div className="mt-3 flex items-center gap-1 text-[0.7rem] font-semibold text-[#7c3aed]">
+                {activePanel === 'news' ? <><XIcon className="w-3 h-3" /> Close</> : <><ArrowRight className="w-3 h-3" /> View all news</>}
               </div>
             </div>
 
           </div>
         </div>
       </section>
+
+      {/* ═══════════════════════════════════════════════════════════
+           INLINE EXPANDABLE PANEL — shown immediately below cards
+      ═══════════════════════════════════════════════════════════ */}
+      <div ref={panelRef}>
+        <AnimatePresence>
+          {activePanel && (
+            <motion.div
+              key={activePanel}
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
+              className="overflow-hidden"
+            >
+              {/* ── Services Panel ── */}
+              {activePanel === 'services' && (
+                <div className="bg-gradient-to-br from-[#f0fdf4] to-white border-b-2 border-[#0d4a28]/15">
+                  <div className="max-w-7xl mx-auto px-6 py-10">
+                    <div className="flex items-center justify-between mb-8">
+                      <div>
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="w-1 h-6 bg-[#0d4a28] rounded-full" />
+                          <span className="text-xs font-black uppercase tracking-widest text-[#0d4a28]/60">Mesob Digital Portal</span>
+                        </div>
+                        <h2 className="text-2xl font-black text-[#0d4a28]">Public Services</h2>
+                        <p className="text-sm text-gray-500 mt-1">Access all government services — fast, secure, from anywhere.</p>
+                      </div>
+                      <button onClick={() => setActivePanel(null)} className="p-2 rounded-xl hover:bg-[#0d4a28]/10 text-[#0d4a28] transition-colors">
+                        <XIcon className="w-5 h-5" />
+                      </button>
+                    </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+                      {serviceCards.map((card) => {
+                        const Icon = card.icon
+                        return (
+                          <button key={card.title} onClick={() => navigateTo('service-detail', { serviceId: card.title })}
+                            className="group flex flex-col items-center text-center gap-3 p-5 rounded-2xl bg-white border border-gray-100 hover:border-[#0d4a28]/30 hover:shadow-lg transition-all duration-200 hover:-translate-y-1">
+                            <div className="w-12 h-12 rounded-2xl bg-[#0d4a28]/8 group-hover:bg-[#0d4a28] flex items-center justify-center transition-colors">
+                              <Icon className="w-6 h-6 text-[#0d4a28] group-hover:text-white transition-colors" />
+                            </div>
+                            <div>
+                              <div className="text-sm font-bold text-gray-800 group-hover:text-[#0d4a28] transition-colors leading-tight">{card.title}</div>
+                              <div className="text-[0.65rem] text-gray-400 mt-0.5 leading-tight line-clamp-2">{card.desc}</div>
+                            </div>
+                          </button>
+                        )
+                      })}
+                    </div>
+                    <div className="mt-6 flex justify-center">
+                      <button onClick={() => navigateTo('services')} className="inline-flex items-center gap-2 px-6 py-3 bg-[#0d4a28] text-white font-bold text-sm rounded-xl hover:bg-[#1a6b3c] transition-colors shadow-md">
+                        View All 40+ Services <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* ── Investment Panel ── */}
+              {activePanel === 'invest' && (
+                <div className="bg-gradient-to-br from-[#fffbeb] to-white border-b-2 border-[#c8a415]/30">
+                  <div className="max-w-7xl mx-auto px-6 py-10">
+                    <div className="flex items-center justify-between mb-8">
+                      <div>
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="w-1 h-6 bg-[#c8a415] rounded-full" />
+                          <span className="text-xs font-black uppercase tracking-widest text-[#c8a415]/70">Economic Growth</span>
+                        </div>
+                        <h2 className="text-2xl font-black text-[#1a2744]">Invest in Dessie</h2>
+                        <p className="text-sm text-gray-500 mt-1">Tax incentives, land allocation & full business support.</p>
+                      </div>
+                      <button onClick={() => setActivePanel(null)} className="p-2 rounded-xl hover:bg-[#c8a415]/10 transition-colors">
+                        <XIcon className="w-5 h-5 text-[#c8a415]" />
+                      </button>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                      {[
+                        { icon: Factory,  title: 'Manufacturing',   desc: '500-hectare industrial zone with power, roads & logistics already in place.', stat: '500ha', statLabel: 'Zone' },
+                        { icon: Wheat,    title: 'Agro-Processing', desc: 'Rich highlands produce coffee, grains & vegetables — ideal for agri-business.', stat: '15+', statLabel: 'Crops' },
+                        { icon: Building, title: 'Real Estate',     desc: 'Growing urban population drives demand for commercial and residential development.', stat: '500K+', statLabel: 'Residents' },
+                        { icon: Gem,      title: 'Opal Trade',      desc: 'Dessie sits in Ethiopias opal belt — a rare and growing export opportunity.', stat: '#1', statLabel: 'Opal Region' },
+                      ].map(({ icon: Icon, title, desc, stat, statLabel }) => (
+                        <div key={title} className="bg-white rounded-2xl border border-[#c8a415]/20 p-5 hover:shadow-xl hover:-translate-y-1 transition-all duration-200 group">
+                          <div className="flex items-start justify-between mb-3">
+                            <div className="w-11 h-11 rounded-xl bg-[#c8a415]/12 group-hover:bg-[#c8a415] flex items-center justify-center transition-colors">
+                              <Icon className="w-5 h-5 text-[#c8a415] group-hover:text-white transition-colors" />
+                            </div>
+                            <div className="text-right">
+                              <div className="text-lg font-black text-[#c8a415]">{stat}</div>
+                              <div className="text-[0.6rem] text-gray-400 uppercase tracking-wide">{statLabel}</div>
+                            </div>
+                          </div>
+                          <h3 className="font-bold text-gray-800 mb-1">{title}</h3>
+                          <p className="text-xs text-gray-500 leading-relaxed">{desc}</p>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="mt-6 flex justify-center">
+                      <button onClick={() => navigateTo('projects')} className="inline-flex items-center gap-2 px-6 py-3 bg-[#c8a415] text-white font-bold text-sm rounded-xl hover:bg-[#b8940f] transition-colors shadow-md">
+                        Investment Opportunities <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* ── Tourism Panel ── */}
+              {activePanel === 'tourism' && (
+                <div className="bg-gradient-to-br from-[#f0f9ff] to-white border-b-2 border-[#0ea5e9]/20">
+                  <div className="max-w-7xl mx-auto px-6 py-10">
+                    <div className="flex items-center justify-between mb-8">
+                      <div>
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="w-1 h-6 bg-[#0ea5e9] rounded-full" />
+                          <span className="text-xs font-black uppercase tracking-widest text-[#0ea5e9]/70">Heritage & Culture</span>
+                        </div>
+                        <h2 className="text-2xl font-black text-[#1a2744]">Discover Dessie Tourism</h2>
+                        <p className="text-sm text-gray-500 mt-1">Highland landscapes, ancient churches, vibrant culture.</p>
+                      </div>
+                      <button onClick={() => setActivePanel(null)} className="p-2 rounded-xl hover:bg-[#0ea5e9]/10 transition-colors">
+                        <XIcon className="w-5 h-5 text-[#0ea5e9]" />
+                      </button>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                      {heritagePlaces.map((place) => (
+                        <div key={place.name} onClick={() => navigateTo('tourism')}
+                          className="group cursor-pointer bg-white rounded-2xl overflow-hidden border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-200">
+                          <div className="relative h-40 overflow-hidden">
+                            <img src={place.image} alt={place.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                            <div className="absolute bottom-3 left-3 right-3">
+                              <span className="text-white font-bold text-sm drop-shadow">{place.name}</span>
+                            </div>
+                          </div>
+                          <div className="p-4">
+                            <p className="text-xs text-gray-500 leading-relaxed line-clamp-2">{place.description}</p>
+                            <div className="mt-2 flex items-center gap-1 text-[0.7rem] font-semibold text-[#0ea5e9]">
+                              Explore <ArrowRight className="w-3 h-3" />
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="mt-6 flex justify-center">
+                      <button onClick={() => navigateTo('tourism')} className="inline-flex items-center gap-2 px-6 py-3 bg-[#0ea5e9] text-white font-bold text-sm rounded-xl hover:bg-[#0284c7] transition-colors shadow-md">
+                        Full Tourism Guide <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* ── News Panel ── */}
+              {activePanel === 'news' && (
+                <div className="bg-gradient-to-br from-[#faf5ff] to-white border-b-2 border-[#7c3aed]/15">
+                  <div className="max-w-7xl mx-auto px-6 py-10">
+                    <div className="flex items-center justify-between mb-8">
+                      <div>
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="w-1 h-6 bg-[#7c3aed] rounded-full" />
+                          <span className="text-xs font-black uppercase tracking-widest text-[#7c3aed]/60">City Newsroom</span>
+                        </div>
+                        <h2 className="text-2xl font-black text-[#1a2744]">Latest News & Updates</h2>
+                        <p className="text-sm text-gray-500 mt-1">Official announcements and press releases from the city.</p>
+                      </div>
+                      <button onClick={() => setActivePanel(null)} className="p-2 rounded-xl hover:bg-[#7c3aed]/10 transition-colors">
+                        <XIcon className="w-5 h-5 text-[#7c3aed]" />
+                      </button>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                      {homeNews.slice(0, 6).map((item) => (
+                        <button key={item.id} onClick={() => navigateTo('news-detail', { newsId: item.id })}
+                          className="group text-left bg-white rounded-2xl overflow-hidden border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-200">
+                          <div className="relative h-36 overflow-hidden">
+                            <img src={item.image} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                            <span className="absolute top-3 left-3 px-2 py-0.5 bg-[#7c3aed] text-white text-[0.6rem] font-bold rounded-full">{item.category}</span>
+                          </div>
+                          <div className="p-4">
+                            <p className="text-xs text-gray-400 mb-1">{item.date}</p>
+                            <h3 className="text-sm font-bold text-gray-800 leading-snug line-clamp-2 group-hover:text-[#7c3aed] transition-colors">{item.title}</h3>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                    <div className="mt-6 flex justify-center">
+                      <button onClick={() => navigateTo('news')} className="inline-flex items-center gap-2 px-6 py-3 bg-[#7c3aed] text-white font-bold text-sm rounded-xl hover:bg-[#6d28d9] transition-colors shadow-md">
+                        All News & Announcements <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
 
       {/* ═══════════════════ 2. CITIZEN SERVICES & OPPORTUNITIES ═══════════════════ */}
       <section id="services" className="py-14 bg-gradient-to-b from-white to-[#f8faf8]">
@@ -2369,6 +2622,23 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ═══════════════════ BACK TO TOP ═══════════════════ */}
+      <AnimatePresence>
+        {showBackTop && (
+          <motion.button
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.8 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="fixed bottom-6 right-6 z-50 w-11 h-11 rounded-full bg-[#0d4a28] text-white shadow-xl flex items-center justify-center hover:bg-[#1a6b3c] hover:scale-110 transition-all duration-200 focus:outline-none"
+            aria-label="Back to top"
+          >
+            <ChevronUp className="w-5 h-5" />
+          </motion.button>
+        )}
+      </AnimatePresence>
     </main>
   )
 }
