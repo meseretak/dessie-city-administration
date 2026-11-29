@@ -1959,142 +1959,41 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ═══════════════════ 5. MAYOR'S MESSAGE ═══════════════════ */}
-      <section className="py-14 bg-[#0d4a28] relative overflow-hidden">
-        {/* Decorative elements */}
-        <div className="absolute inset-0 opacity-[0.04]">
-          <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-[#c8a415] rounded-full -translate-x-1/2 -translate-y-1/2" />
-          <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-white rounded-full translate-x-1/3 translate-y-1/3" />
-        </div>
-        {/* Subtle pattern lines */}
-        <div className="absolute top-0 right-0 w-1/3 h-full opacity-[0.03]" style={{ backgroundImage: 'repeating-linear-gradient(45deg, transparent, transparent 20px, white 20px, white 21px)' }} />
-
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid lg:grid-cols-5 gap-8 lg:gap-12 items-center">
-            {/* Left: Mayor Photo — 2 cols */}
-            <motion.div
-              initial={{ opacity: 0, x: -40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-              className="lg:col-span-2 flex flex-col items-center lg:items-end"
-            >
-              <div className="relative">
-                {/* Gold ring */}
-                <div className="w-48 h-60 sm:w-56 sm:h-72 rounded-2xl overflow-hidden border-[3px] border-[#c8a415]/60 shadow-2xl shadow-black/30 relative z-10">
-                  <img loading="lazy" src="/mayor-photo.png" alt="Dubale Abrare / ዱባለ አብራር" className="w-full h-full object-cover object-top" />
-                </div>
-                {/* Background accent */}
-                <div className="absolute -bottom-3 -right-3 w-full h-full rounded-2xl border-2 border-[#c8a415]/20 z-0" />
-                {/* Badge */}
-                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-[#c8a415] text-white rounded-full px-5 py-1.5 shadow-lg z-20 flex items-center gap-2">
-                  <Landmark className="w-3.5 h-3.5" />
-                  <span className="text-[10px] font-bold tracking-[0.15em] uppercase">Mayor</span>
-                </div>
-              </div>
-              {/* Social links */}
-              <div className="flex items-center gap-2 mt-6">
-                {socialIcons.filter((_, i) => [0, 2, 4].includes(i)).map((s) => (
-                  <a key={s.name} href="#" onClick={(e) => e.preventDefault()} className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#c8a415] flex items-center justify-center transition-all duration-300 hover:scale-110" title={s.name}>
-                    <span className="w-4 h-4 [&>svg]:w-4 [&>svg]:h-4" dangerouslySetInnerHTML={{ __html: s.svg }} />
-                  </a>
-                ))}
-                <a href="mailto:mayor@dessiecity.gov.et" className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#c8a415] flex items-center justify-center transition-all duration-300 hover:scale-110" title="Email">
-                  <Mail className="w-4 h-4 text-white" />
-                </a>
-              </div>
-            </motion.div>
-
-            {/* Right: Message — 3 cols */}
-            <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.15 }}
-              className="lg:col-span-3"
-            >
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-8 h-0.5 bg-[#c8a415]" />
-                <span className="text-[#c8a415] text-[10px] font-bold tracking-[0.25em] uppercase">From the Mayor&apos;s Desk</span>
-              </div>
-              <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-1 leading-tight">
-                A MESSAGE FROM<br />
-                <span className="text-[#c8a415]">DUBALE ABRARE / ዱባለ አብራር</span>
-              </h2>
-              <p className="text-white/50 text-xs font-semibold tracking-[0.15em] uppercase mb-6">Mayor of Dessie City Administration / የደሴ ከተማ ከንቲባ</p>
-
-              {/* Quote mark */}
-              <div className="relative mb-6">
-                <span className="absolute -top-3 -left-2 text-6xl text-[#c8a415]/20 font-serif leading-none">&ldquo;</span>
-                <p className="text-white/85 leading-[1.85] text-sm pl-6 border-l-2 border-[#c8a415]/40">
-                  Dear citizens of Dessie, it is my great honor to welcome you to our city&apos;s official digital platform.
-                  As we embrace the digital age, our administration is committed to bringing government services closer
-                  to you through this portal. We are working tirelessly to transform Dessie into a smart city that
-                  delivers efficient, transparent, and citizen-centric services. Together, we are building a Dessie
-                  that future generations will be proud of.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-3">
-                <Button
-                  className="bg-[#c8a415] hover:bg-[#b8950f] text-white font-bold tracking-wider text-xs px-6 py-5 shadow-lg shadow-[#c8a415]/20"
-                  onClick={() => navigateTo('mayor')}
-                >
-                  READ FULL MESSAGE <ArrowRight className="w-4 h-4 ml-1.5" />
-                </Button>
-                <Button
-                  variant="outline"
-                  className="border-white/20 text-white hover:bg-white/10 hover:text-white font-semibold text-xs px-6 py-5"
-                  onClick={() => navigateTo('structure')}
-                >
-                  VIEW LEADERSHIP & STRUCTURE
-                </Button>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-
-
-      {/* ═══════════════════ 6. LEADERSHIP & MANAGEMENT ═══════════════════ */}
+      {/* ═══════════════════ 5+6. MAYOR, LEADERSHIP & MANAGEMENT (UNIFIED) ═══════════════════ */}
       <section className="py-16 bg-white relative overflow-hidden">
-        {/* Subtle background pattern */}
+        {/* Background dot pattern */}
         <div className="absolute inset-0 opacity-[0.025]" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, #0d4a28 1px, transparent 0)', backgroundSize: '32px 32px' }} />
 
         <div className="max-w-7xl mx-auto px-6 relative z-10">
 
           {/* ── Section header ── */}
-          <motion.div className="text-center mb-14"
+          <motion.div className="text-center mb-12"
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }} transition={{ duration: 0.6 }}>
             <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#0d4a28]/8 rounded-full mb-4">
               <Crown className="w-3.5 h-3.5 text-[#0d4a28]" />
               <span className="text-xs font-black uppercase tracking-widest text-[#0d4a28]">City Leadership</span>
             </div>
-            <h2 className="text-3xl md:text-4xl font-black text-[#1a2744] leading-tight">
-              Mayor & City Management
-            </h2>
+            <h2 className="text-3xl md:text-4xl font-black text-[#1a2744] leading-tight">Mayor & City Management</h2>
             <p className="text-gray-500 text-sm mt-3 max-w-xl mx-auto">
               Dedicated public servants driving Dessie toward its vision of heritage, harmony, and progress.
             </p>
           </motion.div>
 
-          {/* ── Mayor hero card ── */}
+          {/* ── UNIFIED MAYOR CARD: photo + message + stats + message button ── */}
           <motion.div
             initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }} transition={{ duration: 0.7 }}
             className="mb-12"
           >
             <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#0d4a28] via-[#1a3a20] to-[#1a2744] shadow-2xl">
-              {/* Decorative circles */}
+              {/* Decorative elements */}
               <div className="absolute top-0 right-0 w-96 h-96 bg-[#c8a415]/10 rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none" />
               <div className="absolute bottom-0 left-0 w-64 h-64 bg-white/5 rounded-full -translate-x-1/3 translate-y-1/3 pointer-events-none" />
-              {/* Diagonal line pattern */}
               <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: 'repeating-linear-gradient(-45deg, transparent, transparent 24px, #c8a415 24px, #c8a415 25px)' }} />
 
               <div className="relative z-10 grid md:grid-cols-5 gap-0">
-                {/* Photo */}
+                {/* ── Left: Photo ── */}
                 <div className="md:col-span-2 flex items-end justify-center pt-8 px-8 md:px-0 md:pl-10 md:pb-0">
                   <div className="relative">
                     <div className="absolute -inset-3 bg-[#c8a415]/20 rounded-3xl blur-xl" />
@@ -2102,47 +2001,44 @@ export default function HomePage() {
                       className="relative w-52 md:w-64 rounded-2xl object-cover object-top shadow-2xl border-2 border-[#c8a415]/40"
                       style={{ aspectRatio: '3/4' }}
                     />
-                    {/* Mayor badge */}
                     <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-[#c8a415] text-white text-[0.65rem] font-black uppercase tracking-widest px-4 py-1.5 rounded-full shadow-lg whitespace-nowrap">
-                      <Crown className="w-3 h-3" /> Dubale Abrare · ዱባለ አብራር
+                      <Crown className="w-3 h-3" /> Mayor of Dessie City
                     </div>
                   </div>
                 </div>
 
-                {/* Content */}
+                {/* ── Right: Name + Message + Stats + Buttons ── */}
                 <div className="md:col-span-3 flex flex-col justify-center px-8 md:px-10 py-10 md:py-12">
-                  {/* Label */}
-                  <div className="flex items-center gap-2 mb-5">
+                  <div className="flex items-center gap-2 mb-4">
                     <span className="w-8 h-0.5 bg-[#c8a415]" />
                     <span className="text-[#c8a415] text-[0.65rem] font-black uppercase tracking-[0.3em]">From the Mayor's Desk</span>
                   </div>
 
-                  {/* Name */}
                   <h3 className="text-3xl md:text-4xl font-black text-white leading-tight mb-1">
-                    Dubale Abrare<br />
-                    <span className="text-[#c8a415] text-2xl md:text-3xl">ዱባለ አብራር</span>
+                    Dubale Abrare
+                    <span className="text-[#c8a415] text-2xl md:text-3xl ml-3">ዱባለ አብራር</span>
                   </h3>
-                  <p className="text-white/40 text-xs font-semibold uppercase tracking-widest mb-7">
+                  <p className="text-white/40 text-xs font-semibold uppercase tracking-widest mb-6">
                     Mayor · የደሴ ከተማ ከንቲባ
                   </p>
 
-                  {/* Quote */}
-                  <blockquote className="relative mb-8">
+                  {/* Mayor's message quote */}
+                  <blockquote className="relative mb-7">
                     <span className="absolute -top-2 -left-1 text-5xl text-[#c8a415]/30 font-serif leading-none select-none">&ldquo;</span>
-                    <p className="pl-7 text-white/80 leading-relaxed text-sm md:text-base italic border-l-2 border-[#c8a415]/40">
-                      Our vision is a Dessie where every citizen has equal access to quality services,
-                      where technology empowers governance, and where our rich heritage fuels our journey forward.
-                      We are building a city our children will be proud to call home.
+                    <p className="pl-7 text-white/85 leading-relaxed text-sm md:text-base italic border-l-2 border-[#c8a415]/40">
+                      Dear citizens of Dessie, it is my great honor to welcome you to our city's official digital platform.
+                      As we embrace the digital age, our administration is committed to bringing government closer to you.
+                      Together, we are building a Dessie that future generations will be proud of.
                     </p>
                     <span className="text-[#c8a415]/30 font-serif text-5xl leading-none select-none float-right -mt-2">&rdquo;</span>
                   </blockquote>
 
                   {/* Key stats */}
-                  <div className="grid grid-cols-3 gap-4 mb-8">
+                  <div className="grid grid-cols-3 gap-3 mb-7">
                     {[
-                      { value: '5', label: 'Year Vision Plan' },
+                      { value: '5', label: 'Year Vision' },
                       { value: '40+', label: 'Digital Services' },
-                      { value: '500K', label: 'Citizens Served' },
+                      { value: '500K', label: 'Citizens' },
                     ].map(({ value, label }) => (
                       <div key={label} className="text-center bg-white/8 rounded-xl p-3 border border-white/10">
                         <div className="text-xl font-black text-[#c8a415]">{value}</div>
@@ -2151,14 +2047,38 @@ export default function HomePage() {
                     ))}
                   </div>
 
-                  {/* CTA */}
+                  {/* Social links */}
+                  <div className="flex items-center gap-2 mb-7">
+                    {socialIcons.filter((_, i) => [0, 2, 3].includes(i)).map((s) => (
+                      <a key={s.name} href="#" onClick={(e) => e.preventDefault()}
+                        className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#c8a415] flex items-center justify-center transition-all duration-300 hover:scale-110" title={s.name}>
+                        <span className="w-3.5 h-3.5 [&>svg]:w-full [&>svg]:h-full" dangerouslySetInnerHTML={{ __html: s.svg }} />
+                      </a>
+                    ))}
+                    <a href="mailto:mayor@dessiecity.gov.et"
+                      className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#c8a415] flex items-center justify-center transition-all duration-300 hover:scale-110" title="Email">
+                      <Mail className="w-3.5 h-3.5 text-white" />
+                    </a>
+                  </div>
+
+                  {/* Action buttons — including Message the Mayor */}
                   <div className="flex flex-wrap gap-3">
                     <button onClick={() => navigateTo('mayor')}
-                      className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#c8a415] hover:bg-[#b8940f] text-white text-sm font-bold rounded-xl transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5">
-                      Full Mayor Profile <ArrowRight className="w-4 h-4" />
+                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#c8a415] hover:bg-[#b8940f] text-white text-sm font-bold rounded-xl transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5">
+                      <ArrowRight className="w-4 h-4" /> Read Full Message
+                    </button>
+                    {/* Message the Mayor button — opens the global widget */}
+                    <button
+                      onClick={() => {
+                        const btn = document.querySelector('[aria-label="Message the Mayor"]') as HTMLButtonElement
+                        if (btn) btn.click()
+                      }}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/15 hover:bg-white/25 text-white text-sm font-bold rounded-xl border border-white/30 transition-all"
+                    >
+                      <MessageSquare className="w-4 h-4" /> Message the Mayor
                     </button>
                     <button onClick={() => navigateTo('structure')}
-                      className="inline-flex items-center gap-2 px-6 py-2.5 bg-white/10 hover:bg-white/20 text-white text-sm font-semibold rounded-xl border border-white/20 transition-all">
+                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/8 hover:bg-white/15 text-white/80 text-sm font-semibold rounded-xl border border-white/15 transition-all">
                       City Structure
                     </button>
                   </div>
@@ -2183,7 +2103,6 @@ export default function HomePage() {
                   initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.1 }}
                   className="group bg-white rounded-2xl border border-gray-100 hover:border-[#0d4a28]/20 hover:shadow-xl transition-all duration-300 overflow-hidden">
-                  {/* Top colour accent */}
                   <div className="h-1 bg-gradient-to-r from-[#0d4a28] to-[#c8a415] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
                   <div className="p-6 flex gap-4">
                     <div className="relative shrink-0">
@@ -2250,10 +2169,10 @@ export default function HomePage() {
               </h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {[
-                  { icon: Shield,       label: 'Transparency',    desc: 'Open, accountable governance' },
-                  { icon: Users,        label: 'Inclusivity',     desc: 'Services for every citizen'   },
-                  { icon: TrendingUp,   label: 'Innovation',      desc: 'Smart city solutions'         },
-                  { icon: CheckCircle,  label: 'Accountability',  desc: 'Delivering on our promises'   },
+                  { icon: Shield,      label: 'Transparency',   desc: 'Open, accountable governance' },
+                  { icon: Users,       label: 'Inclusivity',    desc: 'Services for every citizen'   },
+                  { icon: TrendingUp,  label: 'Innovation',     desc: 'Smart city solutions'         },
+                  { icon: CheckCircle, label: 'Accountability', desc: 'Delivering on our promises'   },
                 ].map(({ icon: Icon, label, desc }) => (
                   <div key={label} className="flex items-start gap-3">
                     <div className="w-9 h-9 rounded-xl bg-[#c8a415]/20 flex items-center justify-center shrink-0 mt-0.5">
