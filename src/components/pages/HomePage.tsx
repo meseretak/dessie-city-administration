@@ -28,7 +28,7 @@ import {
   Banknote, UserCheck, Factory, Route, CheckCircle, Mountain, Music,
   Star, CloudSun, Droplets, Wind, Sunrise, ArrowRight, Sparkles,
   Clock, Gavel, Navigation, Phone, Building, Mail, Shield, Download, BookOpen, Scale, ClipboardList, Newspaper, Search, User, Share2, CalendarDays,
-  Gem, Settings, Wheat, Globe, ChevronUp, TrendingUp, Award, X as XIcon
+  Gem, Settings, Wheat, Globe, ChevronUp, TrendingUp, Award, X as XIcon, Crown
 } from 'lucide-react'
 
 /* ─────────────────── Animated Counter ─────────────────── */
@@ -2056,6 +2056,220 @@ export default function HomePage() {
       </section>
 
 
+
+      {/* ═══════════════════ 6. LEADERSHIP & MANAGEMENT ═══════════════════ */}
+      <section className="py-16 bg-white relative overflow-hidden">
+        {/* Subtle background pattern */}
+        <div className="absolute inset-0 opacity-[0.025]" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, #0d4a28 1px, transparent 0)', backgroundSize: '32px 32px' }} />
+
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
+
+          {/* ── Section header ── */}
+          <motion.div className="text-center mb-14"
+            initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }} transition={{ duration: 0.6 }}>
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#0d4a28]/8 rounded-full mb-4">
+              <Crown className="w-3.5 h-3.5 text-[#0d4a28]" />
+              <span className="text-xs font-black uppercase tracking-widest text-[#0d4a28]">City Leadership</span>
+            </div>
+            <h2 className="text-3xl md:text-4xl font-black text-[#1a2744] leading-tight">
+              Mayor & City Management
+            </h2>
+            <p className="text-gray-500 text-sm mt-3 max-w-xl mx-auto">
+              Dedicated public servants driving Dessie toward its vision of heritage, harmony, and progress.
+            </p>
+          </motion.div>
+
+          {/* ── Mayor hero card ── */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }} transition={{ duration: 0.7 }}
+            className="mb-12"
+          >
+            <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#0d4a28] via-[#1a3a20] to-[#1a2744] shadow-2xl">
+              {/* Decorative circles */}
+              <div className="absolute top-0 right-0 w-96 h-96 bg-[#c8a415]/10 rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none" />
+              <div className="absolute bottom-0 left-0 w-64 h-64 bg-white/5 rounded-full -translate-x-1/3 translate-y-1/3 pointer-events-none" />
+              {/* Diagonal line pattern */}
+              <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: 'repeating-linear-gradient(-45deg, transparent, transparent 24px, #c8a415 24px, #c8a415 25px)' }} />
+
+              <div className="relative z-10 grid md:grid-cols-5 gap-0">
+                {/* Photo */}
+                <div className="md:col-span-2 flex items-end justify-center pt-8 px-8 md:px-0 md:pl-10 md:pb-0">
+                  <div className="relative">
+                    <div className="absolute -inset-3 bg-[#c8a415]/20 rounded-3xl blur-xl" />
+                    <img src="/mayor-photo.png" alt="Hon. Samuel Mollalign"
+                      className="relative w-52 md:w-64 rounded-2xl object-cover object-top shadow-2xl border-2 border-[#c8a415]/40"
+                      style={{ aspectRatio: '3/4' }}
+                    />
+                    {/* Mayor badge */}
+                    <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-[#c8a415] text-white text-[0.65rem] font-black uppercase tracking-widest px-4 py-1.5 rounded-full shadow-lg whitespace-nowrap">
+                      <Crown className="w-3 h-3" /> Mayor of Dessie City
+                    </div>
+                  </div>
+                </div>
+
+                {/* Content */}
+                <div className="md:col-span-3 flex flex-col justify-center px-8 md:px-10 py-10 md:py-12">
+                  {/* Label */}
+                  <div className="flex items-center gap-2 mb-5">
+                    <span className="w-8 h-0.5 bg-[#c8a415]" />
+                    <span className="text-[#c8a415] text-[0.65rem] font-black uppercase tracking-[0.3em]">From the Mayor's Desk</span>
+                  </div>
+
+                  {/* Name */}
+                  <h3 className="text-3xl md:text-4xl font-black text-white leading-tight mb-1">
+                    Hon. Samuel Mollalign
+                  </h3>
+                  <p className="text-white/40 text-xs font-semibold uppercase tracking-widest mb-7">
+                    Mayor · Dessie City Administration
+                  </p>
+
+                  {/* Quote */}
+                  <blockquote className="relative mb-8">
+                    <span className="absolute -top-2 -left-1 text-5xl text-[#c8a415]/30 font-serif leading-none select-none">&ldquo;</span>
+                    <p className="pl-7 text-white/80 leading-relaxed text-sm md:text-base italic border-l-2 border-[#c8a415]/40">
+                      Our vision is a Dessie where every citizen has equal access to quality services,
+                      where technology empowers governance, and where our rich heritage fuels our journey forward.
+                      We are building a city our children will be proud to call home.
+                    </p>
+                    <span className="text-[#c8a415]/30 font-serif text-5xl leading-none select-none float-right -mt-2">&rdquo;</span>
+                  </blockquote>
+
+                  {/* Key stats */}
+                  <div className="grid grid-cols-3 gap-4 mb-8">
+                    {[
+                      { value: '5', label: 'Year Vision Plan' },
+                      { value: '40+', label: 'Digital Services' },
+                      { value: '500K', label: 'Citizens Served' },
+                    ].map(({ value, label }) => (
+                      <div key={label} className="text-center bg-white/8 rounded-xl p-3 border border-white/10">
+                        <div className="text-xl font-black text-[#c8a415]">{value}</div>
+                        <div className="text-[0.6rem] text-white/50 uppercase tracking-wide mt-0.5">{label}</div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* CTA */}
+                  <div className="flex flex-wrap gap-3">
+                    <button onClick={() => navigateTo('mayor')}
+                      className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#c8a415] hover:bg-[#b8940f] text-white text-sm font-bold rounded-xl transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5">
+                      Full Mayor Profile <ArrowRight className="w-4 h-4" />
+                    </button>
+                    <button onClick={() => navigateTo('structure')}
+                      className="inline-flex items-center gap-2 px-6 py-2.5 bg-white/10 hover:bg-white/20 text-white text-sm font-semibold rounded-xl border border-white/20 transition-all">
+                      City Structure
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* ── Senior Leadership row ── */}
+          <div className="mb-12">
+            <div className="flex items-center gap-3 mb-6">
+              <span className="w-1 h-6 bg-[#c8a415] rounded-full" />
+              <h3 className="text-lg font-black text-[#1a2744] uppercase tracking-wider">Senior Leadership</h3>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+              {[
+                { name: 'Ato Getachew Hailu',  role: 'Deputy Mayor',          photo: '/official-deputy.png',  email: 'deputy@dessiecity.gov.et',   desc: 'Oversees day-to-day city operations and coordinates all bureaus.' },
+                { name: 'W/ro Tigist Mekonnen', role: 'City Council Speaker',  photo: '/official-speaker.png', email: 'speaker@dessiecity.gov.et',  desc: 'Leads the city legislative council and citizen representation.' },
+                { name: 'Ato Yonas Tesfaye',   role: 'City Manager',          photo: '/official-manager.png', email: 'manager@dessiecity.gov.et',  desc: 'Manages administrative operations and policy implementation.' },
+              ].map((official, i) => (
+                <motion.div key={official.name}
+                  initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.1 }}
+                  className="group bg-white rounded-2xl border border-gray-100 hover:border-[#0d4a28]/20 hover:shadow-xl transition-all duration-300 overflow-hidden">
+                  {/* Top colour accent */}
+                  <div className="h-1 bg-gradient-to-r from-[#0d4a28] to-[#c8a415] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
+                  <div className="p-6 flex gap-4">
+                    <div className="relative shrink-0">
+                      <img src={official.photo} alt={official.name}
+                        className="w-16 h-20 rounded-xl object-cover object-top border-2 border-gray-100 group-hover:border-[#c8a415]/40 transition-colors" />
+                      <div className="absolute -bottom-1.5 -right-1.5 w-5 h-5 rounded-full bg-green-500 border-2 border-white" />
+                    </div>
+                    <div className="min-w-0">
+                      <h4 className="font-bold text-[#1a2744] text-sm leading-tight">{official.name}</h4>
+                      <p className="text-[#0d4a28] text-[0.65rem] font-semibold uppercase tracking-wide mt-0.5 mb-2">{official.role}</p>
+                      <p className="text-gray-500 text-xs leading-relaxed line-clamp-2">{official.desc}</p>
+                      <a href={`mailto:${official.email}`} className="mt-2 inline-flex items-center gap-1 text-[0.65rem] text-[#0d4a28] hover:text-[#c8a415] font-medium transition-colors">
+                        <Mail className="w-3 h-3" /> {official.email}
+                      </a>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {/* ── Cabinet Members ── */}
+          <div className="mb-12">
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center gap-3">
+                <span className="w-1 h-6 bg-[#1a2744] rounded-full" />
+                <h3 className="text-lg font-black text-[#1a2744] uppercase tracking-wider">Cabinet Members</h3>
+              </div>
+              <button onClick={() => navigateTo('cabinet')}
+                className="text-xs font-bold text-[#0d4a28] hover:text-[#c8a415] flex items-center gap-1 transition-colors">
+                View all <ArrowRight className="w-3 h-3" />
+              </button>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+              {cabinetMembers.map((member, i) => (
+                <motion.div key={member.name}
+                  initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.07 }}
+                  className="group text-center cursor-pointer"
+                  onClick={() => navigateTo('cabinet')}>
+                  <div className="relative mx-auto w-16 h-16 mb-3">
+                    <img src={member.photo} alt={member.name}
+                      className="w-full h-full rounded-2xl object-cover object-top border-2 border-gray-100 group-hover:border-[#c8a415] transition-all duration-300 group-hover:shadow-lg" />
+                    <div className="absolute inset-0 rounded-2xl bg-[#0d4a28]/0 group-hover:bg-[#0d4a28]/10 transition-colors duration-300" />
+                  </div>
+                  <h5 className="text-[0.72rem] font-bold text-[#1a2744] leading-tight group-hover:text-[#0d4a28] transition-colors line-clamp-2">{member.name}</h5>
+                  <p className="text-[0.6rem] text-gray-400 mt-0.5 leading-tight">{member.role}</p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {/* ── City Vision / Values strip ── */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }} transition={{ duration: 0.6 }}
+            className="rounded-2xl bg-gradient-to-r from-[#1a2744] via-[#1a3a20] to-[#0d4a28] p-8 relative overflow-hidden"
+          >
+            <div className="absolute right-0 top-0 bottom-0 w-1/3 opacity-10" style={{ backgroundImage: 'url(/dessie-city-hall.png)', backgroundSize: 'cover', backgroundPosition: 'center' }} />
+            <div className="relative z-10">
+              <p className="text-[#c8a415] text-xs font-black uppercase tracking-widest mb-3">Our Commitment</p>
+              <h3 className="text-white text-xl md:text-2xl font-black mb-6 max-w-2xl leading-tight">
+                "Building a Dessie of Heritage, Harmony & Progress — for every citizen."
+              </h3>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                {[
+                  { icon: Shield,       label: 'Transparency',    desc: 'Open, accountable governance' },
+                  { icon: Users,        label: 'Inclusivity',     desc: 'Services for every citizen'   },
+                  { icon: TrendingUp,   label: 'Innovation',      desc: 'Smart city solutions'         },
+                  { icon: CheckCircle,  label: 'Accountability',  desc: 'Delivering on our promises'   },
+                ].map(({ icon: Icon, label, desc }) => (
+                  <div key={label} className="flex items-start gap-3">
+                    <div className="w-9 h-9 rounded-xl bg-[#c8a415]/20 flex items-center justify-center shrink-0 mt-0.5">
+                      <Icon className="w-4 h-4 text-[#c8a415]" />
+                    </div>
+                    <div>
+                      <div className="text-white text-sm font-bold">{label}</div>
+                      <div className="text-white/50 text-xs mt-0.5">{desc}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+
+        </div>
+      </section>
 
       {/* ═══════════════════ 7. FEATURED PROJECTS ═══════════════════ */}
       <section className="py-10 bg-[#f8faf8]">
