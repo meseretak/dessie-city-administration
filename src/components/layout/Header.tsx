@@ -195,24 +195,6 @@ export default function Header({ navItems }: { navItems: NavItem[] }) {
             </div>
           </Link>
 
-          {/* Desktop nav — inline, right-aligned */}
-          <nav className="hidden xl:flex items-center gap-0.5">
-            {primaryNavItems.map((item) => {
-              const active = isActive(item.id, item.label);
-              return (
-                <Link key={item.id} href={resolveHref(item.id, item.label)}
-                  className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-[0.78rem] font-semibold transition-all whitespace-nowrap ${
-                    active
-                      ? 'bg-[#0d4a28] text-white shadow-sm'
-                      : 'text-[#333] hover:text-[#0d4a28] hover:bg-[#0d4a28]/8'
-                  }`}>
-                  <item.icon className="w-3.5 h-3.5 shrink-0" />
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
-
           {/* Right: search + mobile */}
           <div className="flex items-center gap-1.5 shrink-0">
             <Dialog open={searchOpen} onOpenChange={setSearchOpen}>
