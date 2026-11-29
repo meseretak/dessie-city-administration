@@ -25,7 +25,7 @@ function matchIntent(msg: string): { intent: string; response: string } | null {
   }
 
   if (lower.includes('mayor') || lower.includes('leadership') || lower.includes('administ')) {
-    return { intent: 'mayor', response: '**Mayor**: Hon. Samuel Mollalign leads Dessie City Administration with a vision for smart city transformation. **Deputy Mayor**: Ato Getachew Hailu oversees cross-departmental coordination. Visit the Mayor section for full leadership profiles, organizational structure, and key priorities.' }
+    return { intent: 'mayor', response: '**Mayor**: Dubale Abrare (ዱባለ አብራር) leads Dessie City Administration with a vision for smart city transformation, heritage preservation and progress. **Deputy Mayor**: Ato Getachew Hailu oversees cross-departmental coordination. Visit the Mayor section for full leadership profiles, organizational structure, and key priorities.' }
   }
 
   if (lower.includes('contact') || lower.includes('phone') || lower.includes('email') || lower.includes('reach')) {

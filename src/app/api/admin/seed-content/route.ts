@@ -9,7 +9,7 @@ export async function POST() {
 
     await db.cabinetMember.createMany({
       data: [
-        { id: 'seed-1', name: 'Ato Samuel Molalign', title: 'Chief Mayor (Mayor / ከንቲባ)', department: 'Mayor Office', bio: 'Overall city leadership, strategic planning, policy direction, executive decisions, municipal governance, budget approval, major infrastructure projects, regional and international partnerships.', order: 1, email: 'mayor@dessiecity.gov.et', approvalStatus: 'approved' },
+        { id: 'seed-1', name: 'Dubale Abrare / ዱባለ አብራር', title: 'Mayor / ከንቲባ', department: 'Mayor Office', bio: 'Overall city leadership, strategic planning, policy direction, executive decisions, municipal governance, budget approval, major infrastructure projects, regional and international partnerships.', order: 1, email: 'mayor@dessiecity.gov.et', approvalStatus: 'approved' },
         { id: 'seed-2', name: 'Ato Qasim Abera', title: 'Chief Manager (Managing Director / Deputy Mayor)', department: 'City Administration', bio: 'Day-to-day city administration, implementation of mayoral directives, municipal operations, infrastructure supervision, public service delivery, departmental coordination, performance monitoring.', order: 2, approvalStatus: 'approved' },
         { id: 'seed-3', name: 'Ato Ashenafi Alemayehu', title: 'Prosperity Party Branch Head', department: 'Political Affairs', bio: 'Political leadership, community mobilization, public participation, volunteer programs, civic engagement, peace and stability coordination.', order: 3, approvalStatus: 'approved' },
         { id: 'seed-4', name: 'Ato Mengistu Abebe', title: 'Deputy Manager of Infrastructure', department: 'Infrastructure', bio: 'Roads, bridges, municipal engineering, public infrastructure, heavy equipment management, asphalt projects, civil construction supervision.', order: 4, approvalStatus: 'approved' },
@@ -35,7 +35,7 @@ export async function POST() {
       { key: 'telegram_url', value: 'https://t.me/dessiecity', category: 'social' },
       { key: 'footer_text', value: '© 2025 Dessie City Administration. All rights reserved.', category: 'footer' },
       { key: 'footer_address', value: 'City Hall, Dessie, Amhara, Ethiopia', category: 'footer' },
-      { key: 'mayor_name', value: 'Ato Samuel Molalign', category: 'mayor' },
+      { key: 'mayor_name', value: 'Dubale Abrare / ዱባለ አብራር', category: 'mayor' },
       { key: 'mayor_title', value: 'Chief Mayor', category: 'mayor' },
     ]
 
