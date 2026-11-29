@@ -25,6 +25,7 @@ import {
   ChevronDown, Search, RefreshCw, Building2, FolderOpen, Bell,
   Users, Settings, Star, MapPin,
 } from 'lucide-react'
+import { ImagePicker } from '@/components/admin/ImagePicker'
 
 /* ========================= TYPES ========================= */
 interface AdminUser {
@@ -106,7 +107,7 @@ interface Stats {
   recentServiceRequests: { id: string; name: string; serviceType: string; status: string; createdAt: string }[]
 }
 
-type ActiveSection = 'dashboard' | 'news' | 'vacancies' | 'bids' | 'approvals' | 'audit' | 'hotels' | 'projects' | 'announcements' | 'cabinet' | 'contacts' | 'service-requests' | 'settings' | 'users' | 'sliders' | 'menu'
+type ActiveSection = 'dashboard' | 'news' | 'vacancies' | 'bids' | 'approvals' | 'audit' | 'hotels' | 'projects' | 'announcements' | 'cabinet' | 'contacts' | 'service-requests' | 'settings' | 'users' | 'sliders' | 'menu' | 'mayor-messages' | 'pages' | 'mayor-info'
 
 /* ========================= MAIN COMPONENT ========================= */
 export default function AdminPanel() {
@@ -247,20 +248,23 @@ export default function AdminPanel() {
   // ==================== SIDEBAR NAV ITEMS ====================
   const navItems: { id: ActiveSection; label: string; icon: React.ReactNode; group?: string }[] = [
     { id: 'dashboard', label: 'Dashboard', icon: <LayoutDashboard className="h-4 w-4" />, group: 'Main' },
-    { id: 'news', label: 'News', icon: <Newspaper className="h-4 w-4" />, group: 'Content' },
+    { id: 'news', label: 'News & Articles', icon: <Newspaper className="h-4 w-4" />, group: 'Content' },
+    { id: 'announcements', label: 'Announcements', icon: <Bell className="h-4 w-4" />, group: 'Content' },
     { id: 'vacancies', label: 'Vacancies', icon: <Briefcase className="h-4 w-4" />, group: 'Content' },
     { id: 'bids', label: 'Bids & Tenders', icon: <FileText className="h-4 w-4" />, group: 'Content' },
-    { id: 'announcements', label: 'Announcements', icon: <Bell className="h-4 w-4" />, group: 'Content' },
     { id: 'projects', label: 'Projects', icon: <FolderOpen className="h-4 w-4" />, group: 'Content' },
     { id: 'hotels', label: 'Hotels', icon: <Building2 className="h-4 w-4" />, group: 'Content' },
     { id: 'sliders', label: 'Hero Sliders', icon: <Star className="h-4 w-4" />, group: 'Content' },
-    { id: 'menu', label: 'Menu Items', icon: <Menu className="h-4 w-4" />, group: 'Content' },
+    { id: 'pages', label: 'Page Content', icon: <FileText className="h-4 w-4" />, group: 'Website' },
+    { id: 'menu', label: 'Nav Menu', icon: <Menu className="h-4 w-4" />, group: 'Website' },
+    { id: 'settings', label: 'Site Settings', icon: <Settings className="h-4 w-4" />, group: 'Website' },
+    { id: 'mayor-info', label: 'Mayor Profile', icon: <Shield className="h-4 w-4" />, group: 'People' },
     { id: 'cabinet', label: 'Cabinet Members', icon: <Users className="h-4 w-4" />, group: 'People' },
+    { id: 'mayor-messages', label: 'Mayor Inbox', icon: <MessageSquare className="h-4 w-4" />, group: 'Inbox' },
     { id: 'contacts', label: 'Contact Messages', icon: <Mail className="h-4 w-4" />, group: 'Inbox' },
     { id: 'service-requests', label: 'Service Requests', icon: <MessageSquare className="h-4 w-4" />, group: 'Inbox' },
     { id: 'approvals', label: 'Approval Queue', icon: <CheckCircle2 className="h-4 w-4" />, group: 'Admin' },
     { id: 'users', label: 'Admin Users', icon: <User className="h-4 w-4" />, group: 'Admin' },
-    { id: 'settings', label: 'Site Settings', icon: <Settings className="h-4 w-4" />, group: 'Admin' },
     { id: 'audit', label: 'Audit Log', icon: <Eye className="h-4 w-4" />, group: 'Admin' },
   ]
 
@@ -373,11 +377,14 @@ export default function AdminPanel() {
           {activeSection === 'vacancies' && <VacancySection isChecker={isChecker} />}
           {activeSection === 'bids' && <BidSection isChecker={isChecker} />}
           {activeSection === 'announcements' && <SimpleSection model="announcements" label="Announcement" isChecker={isChecker} fields={['title','content','priority','status']} />}
-          {activeSection === 'projects' && <SimpleSection model="projects" label="Project" isChecker={isChecker} fields={['title','category','status','description','budget','progress']} />}
+          {activeSection === 'projects' && <SimpleSection model="projects" label="Project" isChecker={isChecker} fields={['title','category','status','description','budget','progress','images']} />}
           {activeSection === 'hotels' && <SimpleSection model="hotels" label="Hotel" isChecker={isChecker} fields={['name','location','rating','priceRange','description','phone','email','image']} />}
           {activeSection === 'cabinet' && <SimpleSection model="cabinet-members" label="Cabinet Member" isChecker={isChecker} fields={['name','title','department','bio','email','phone','photo']} />}
-          {activeSection === 'sliders' && <SimpleSection model="sliders" label="Slider Image" isChecker={isChecker} fields={['title','subtitle','image','sliderType','tag','link']} />}
+          {activeSection === 'sliders' && <SimpleSection model="sliders" label="Slider Image" isChecker={isChecker} fields={['title','subtitle','image','sliderType','tag','link','isActive']} />}
           {activeSection === 'menu' && <MenuSection isChecker={isChecker} />}
+          {activeSection === 'pages' && <PagesSection />}
+          {activeSection === 'mayor-info' && <MayorInfoSection />}
+          {activeSection === 'mayor-messages' && <MayorInboxSection />}
           {activeSection === 'contacts' && <InboxSection model="contacts" label="Contact Messages" />}
           {activeSection === 'service-requests' && <InboxSection model="service-requests" label="Service Requests" />}
           {activeSection === 'approvals' && <ApprovalSection isChecker={isChecker} />}
@@ -739,27 +746,8 @@ function NewsSection({ isChecker }: { isChecker: boolean }) {
             </div>
             <div className="space-y-2">
               <Label>Image URL <span className="text-red-500">*</span> <span className="text-xs text-muted-foreground">(required — shown in news list)</span></Label>
-              {form.image && (
-                <div className="w-full h-36 rounded-lg overflow-hidden border border-[#e2e8e0] mb-1">
-                  <img src={form.image} alt="preview" className="w-full h-full object-cover"
-                    onError={e => { (e.currentTarget as HTMLImageElement).style.display='none' }} />
-                </div>
-              )}
-              <Input value={form.image} onChange={e => setForm(p => ({ ...p, image: e.target.value }))}
-                placeholder="/news-meeting.png or https://..." className={!form.image ? 'border-red-300' : ''} required />
-              <div className="flex flex-wrap gap-1.5 mt-1">
-                <p className="w-full text-[10px] text-muted-foreground font-semibold uppercase tracking-wider">Quick select:</p>
-                {['/news-meeting.png','/news-smart-city.png','/news-health.png','/news-culture.png',
-                  '/news-infrastructure.png','/dessie-city-hall.png','/dessie-smart-center.png',
-                  '/heritage-landscape.png','/heritage-church.png','/heritage-market.png',
-                  '/news-library-opening.jpg','/news-library-interior.jpg'].map(img => (
-                  <button key={img} type="button" onClick={() => setForm(p => ({ ...p, image: img }))}
-                    className={`w-12 h-12 rounded overflow-hidden border-2 transition-all ${form.image === img ? 'border-[#0d4a28] scale-110 shadow-md' : 'border-transparent opacity-60 hover:opacity-100'}`}>
-                    <img src={img} alt="" className="w-full h-full object-cover"
-                      onError={e => { (e.currentTarget as HTMLImageElement).style.display='none' }} />
-                  </button>
-                ))}
-              </div>
+              <ImagePicker value={form.image} onChange={v => setForm(p => ({ ...p, image: v }))} />
+              {!form.image && <p className="text-[10px] text-red-500">An image is required before saving.</p>}
             </div>
           </div>
           <DialogFooter>
@@ -1538,16 +1526,7 @@ function SimpleSection({ model, label, isChecker, fields }: { model: string; lab
                         <img src={form[f]} alt="preview" className="w-full h-full object-cover" onError={e => { (e.currentTarget as HTMLImageElement).src = '/dessie-logo.png' }} />
                       </div>
                     )}
-                    <Input value={form[f] || ''} onChange={e => setForm(p => ({ ...p, [f]: e.target.value }))} placeholder="Enter image URL (e.g. /mayor-photo.png)" />
-                    <div className="flex flex-wrap gap-1.5">
-                      <p className="w-full text-[10px] text-muted-foreground font-semibold uppercase">Quick select:</p>
-                      {['/mayor-photo.png','/official-logo.png','/dessie-city-hall.png','/dessie-smart-center.png','/dessie-service-center.png','/news-meeting.png','/news-smart-city.png','/news-health.png','/news-culture.png','/heritage-landscape.png'].map(img => (
-                        <button key={img} type="button" onClick={() => setForm(p => ({ ...p, [f]: img }))}
-                          className={`w-10 h-10 rounded overflow-hidden border-2 transition-all ${form[f] === img ? 'border-[#0d4a28] scale-110' : 'border-transparent opacity-60 hover:opacity-100'}`}>
-                          <img src={img} alt="" className="w-full h-full object-cover" onError={e => { (e.currentTarget as HTMLImageElement).style.display='none' }} />
-                        </button>
-                      ))}
-                    </div>
+                    <ImagePicker value={form[f] || ''} onChange={v => setForm(p => ({ ...p, [f]: v }))} />
                   </div>
                 ) : (
                   <Input value={form[f] || ''} onChange={e => setForm(p => ({ ...p, [f]: e.target.value }))} placeholder={f} />
@@ -1983,6 +1962,426 @@ function MenuSection({ isChecker }: { isChecker: boolean }) {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+    </div>
+  )
+}
+
+/* ========================= MAYOR INBOX SECTION ========================= */
+function MayorInboxSection() {
+  const { toast } = useToast()
+  const [items, setItems] = useState<any[]>([])
+  const [loading, setLoading] = useState(true)
+  const [selected, setSelected] = useState<any>(null)
+  const [reply, setReply] = useState('')
+  const [saving, setSaving] = useState(false)
+  const [filterStatus, setFilterStatus] = useState('')
+
+  const fetchItems = useCallback(async () => {
+    setLoading(true)
+    try {
+      const qs = filterStatus ? `?status=${filterStatus}` : ''
+      const res = await fetch(`/api/mayor-messages${qs}`)
+      const data = await res.json()
+      if (data.success) setItems(data.data || [])
+    } catch { /* ignore */ }
+    setLoading(false)
+  }, [filterStatus])
+
+  useEffect(() => { fetchItems() }, [fetchItems])
+
+  const markRead = async (id: string) => {
+    await fetch('/api/mayor-messages', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, status: 'read' }) })
+    fetchItems()
+  }
+
+  const handleReply = async () => {
+    if (!selected || !reply.trim()) return
+    setSaving(true)
+    const res = await fetch('/api/mayor-messages', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: selected.id, response: reply }) })
+    const data = await res.json()
+    if (data.success) { toast({ title: 'Response saved!' }); setReply(''); setSelected(null); fetchItems() }
+    else toast({ title: 'Error', variant: 'destructive' })
+    setSaving(false)
+  }
+
+  const handlePriority = async (id: string, priority: string) => {
+    await fetch('/api/mayor-messages', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, priority }) })
+    toast({ title: 'Priority updated' }); fetchItems()
+  }
+
+  const handleArchive = async (id: string) => {
+    await fetch('/api/mayor-messages', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, status: 'archived' }) })
+    toast({ title: 'Archived' }); setSelected(null); fetchItems()
+  }
+
+  const counts = { total: items.length, unread: items.filter(m => m.status === 'unread').length, urgent: items.filter(m => m.priority === 'urgent' || m.priority === 'vip').length }
+  const STATUS_COLORS: Record<string, string> = { unread: 'bg-blue-100 text-blue-700', read: 'bg-gray-100 text-gray-600', responded: 'bg-green-100 text-green-700', archived: 'bg-purple-100 text-purple-600' }
+
+  return (
+    <div className="space-y-4">
+      {/* Stats */}
+      <div className="grid grid-cols-3 gap-3">
+        {[{ label: 'Total', value: counts.total }, { label: 'Unread', value: counts.unread }, { label: 'Urgent', value: counts.urgent }].map(s => (
+          <Card key={s.label} className="border-0 shadow-sm p-4 text-center">
+            <div className="text-2xl font-black" style={{ color: '#0d4a28' }}>{s.value}</div>
+            <div className="text-xs text-muted-foreground font-semibold uppercase tracking-wide mt-0.5">{s.label}</div>
+          </Card>
+        ))}
+      </div>
+
+      {/* Filter */}
+      <div className="flex gap-2 items-center">
+        <Select value={filterStatus || 'all'} onValueChange={v => setFilterStatus(v === 'all' ? '' : v)}>
+          <SelectTrigger className="w-40"><SelectValue /></SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All Messages</SelectItem>
+            <SelectItem value="unread">Unread</SelectItem>
+            <SelectItem value="read">Read</SelectItem>
+            <SelectItem value="responded">Responded</SelectItem>
+            <SelectItem value="archived">Archived</SelectItem>
+          </SelectContent>
+        </Select>
+        <Button size="sm" variant="outline" onClick={fetchItems}><RefreshCw className="h-3.5 w-3.5 mr-1" />Refresh</Button>
+      </div>
+
+      <div className="grid lg:grid-cols-2 gap-4">
+        {/* List */}
+        <Card className="border-0 shadow-sm overflow-hidden">
+          {loading ? (
+            <div className="p-8 text-center text-muted-foreground"><TableSkeleton rows={4} cols={2} /></div>
+          ) : items.length === 0 ? (
+            <div className="p-8 text-center text-muted-foreground">No messages found</div>
+          ) : (
+            <div className="divide-y">
+              {items.map(msg => (
+                <div key={msg.id} onClick={() => { setSelected(msg); if (msg.status === 'unread') markRead(msg.id) }}
+                  className={`flex items-start gap-3 p-3 cursor-pointer hover:bg-gray-50 transition-colors ${selected?.id === msg.id ? 'bg-[#0d4a2808]' : ''} ${msg.status === 'unread' ? 'font-semibold' : ''}`}>
+                  <div className="w-9 h-9 rounded-lg flex items-center justify-center text-sm font-black shrink-0" style={{ background: '#0d4a2815', color: '#0d4a28' }}>
+                    {msg.isAnonymous ? '?' : msg.fullName.charAt(0).toUpperCase()}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="text-sm truncate">{msg.isAnonymous ? 'Anonymous' : msg.fullName}</span>
+                      <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${STATUS_COLORS[msg.status] || ''}`}>{msg.status}</span>
+                      {msg.priority !== 'normal' && <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-orange-100 text-orange-700">{msg.priority.toUpperCase()}</span>}
+                      {msg.status === 'unread' && <span className="w-2 h-2 rounded-full bg-blue-500 shrink-0" />}
+                    </div>
+                    <p className="text-xs text-muted-foreground truncate">{msg.subject}</p>
+                    <p className="text-[10px] text-muted-foreground">{msg.category} · {new Date(msg.createdAt).toLocaleDateString()}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </Card>
+
+        {/* Detail */}
+        {selected ? (
+          <Card className="border-0 shadow-sm p-4 space-y-3 overflow-y-auto max-h-[600px]">
+            <div className="flex items-center justify-between">
+              <h3 className="font-bold text-sm" style={{ color: '#0d4a28' }}>Message Detail</h3>
+              <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => setSelected(null)}><XCircle className="h-3.5 w-3.5" /></Button>
+            </div>
+            <div className="grid grid-cols-2 gap-2 text-xs">
+              {[['From', selected.isAnonymous ? 'Anonymous' : selected.fullName], ['Email', selected.email], ['Phone', selected.phone || '—'], ['Kebele', selected.kebele || '—'], ['Category', selected.category], ['Date', new Date(selected.createdAt).toLocaleString()]].map(([k, v]) => (
+                <div key={k} className="bg-gray-50 rounded-lg p-2">
+                  <div className="font-bold text-muted-foreground uppercase tracking-wide text-[9px]">{k}</div>
+                  <div className="font-medium mt-0.5 truncate">{v}</div>
+                </div>
+              ))}
+            </div>
+            <div className="bg-[#0d4a2808] rounded-xl p-3 border border-[#0d4a2815]">
+              <div className="font-bold text-xs mb-1" style={{ color: '#0d4a28' }}>{selected.subject}</div>
+              <p className="text-sm text-gray-700 leading-relaxed whitespace-pre-wrap">{selected.message}</p>
+            </div>
+            {selected.response && (
+              <div className="bg-green-50 rounded-xl p-3 border border-green-200">
+                <div className="text-xs font-bold text-green-700 mb-1">✓ Mayor's Response</div>
+                <p className="text-sm text-green-800 whitespace-pre-wrap">{selected.response}</p>
+              </div>
+            )}
+            {/* Priority */}
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-xs font-bold text-muted-foreground">Priority:</span>
+              {['normal','urgent','vip'].map(p => (
+                <button key={p} onClick={() => handlePriority(selected.id, p)}
+                  className={`px-2 py-1 rounded-full text-xs font-bold border transition-all ${selected.priority === p ? 'text-white border-transparent' : 'bg-white border-gray-200'}`}
+                  style={selected.priority === p ? { backgroundColor: '#0d4a28' } : {}}>
+                  {p.toUpperCase()}
+                </button>
+              ))}
+            </div>
+            {/* Reply */}
+            <div className="space-y-1.5">
+              <Label className="text-xs font-bold" style={{ color: '#0d4a28' }}>Write Mayor's Response</Label>
+              <Textarea value={reply} onChange={e => setReply(e.target.value)} rows={3} placeholder="Type the official response from the Mayor's office…" />
+              <div className="flex gap-2">
+                <Button onClick={handleReply} disabled={saving || !reply.trim()} className="text-white flex-1" style={{ backgroundColor: '#0d4a28' }}>
+                  {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null} Save Response
+                </Button>
+                <Button variant="outline" onClick={() => handleArchive(selected.id)} className="text-purple-600 border-purple-200">Archive</Button>
+              </div>
+            </div>
+          </Card>
+        ) : (
+          <Card className="border-0 shadow-sm p-8 flex flex-col items-center justify-center text-center text-muted-foreground">
+            <MessageSquare className="h-10 w-10 mb-3 opacity-20" />
+            <p className="font-semibold">Select a message to view details</p>
+          </Card>
+        )}
+      </div>
+    </div>
+  )
+}
+
+/* ========================= PAGES CONTENT SECTION ========================= */
+function PagesSection() {
+  const { toast } = useToast()
+  const [pages, setPages] = useState<any[]>([])
+  const [loading, setLoading] = useState(true)
+  const [selected, setSelected] = useState<any>(null)
+  const [form, setForm] = useState<Record<string, string>>({})
+  const [saving, setSaving] = useState(false)
+
+  const PAGE_TEMPLATES = [
+    { page: 'home', label: 'Home Page', fields: ['heroTitle','heroSubtitle','ctaText','aboutTitle','aboutText','heroImage'] },
+    { page: 'about', label: 'About Dessie', fields: ['title','subtitle','intro','history','geography','population','area','coverImage'] },
+    { page: 'mayor', label: "Mayor's Page", fields: ['mayorName','mayorTitle','mayorBio','mayorQuote','mayorEmail','mayorPhone','mayorPhoto'] },
+    { page: 'contact', label: 'Contact Info', fields: ['address','phone','email','workingHours','mapEmbed','emergencyPhone'] },
+    { page: 'services', label: 'Services Page', fields: ['title','subtitle','intro','coverImage'] },
+    { page: 'tourism', label: 'Tourism Page', fields: ['title','subtitle','intro','coverImage'] },
+    { page: 'projects', label: 'Projects Page', fields: ['title','subtitle','intro','coverImage'] },
+  ]
+
+  const fetchPages = useCallback(async () => {
+    setLoading(true)
+    try {
+      const res = await fetch('/api/admin/pages')
+      if (res.ok) { const data = await res.json(); setPages(data) }
+    } catch { /* ignore */ }
+    setLoading(false)
+  }, [])
+
+  useEffect(() => { fetchPages() }, [fetchPages])
+
+  const openPage = (template: typeof PAGE_TEMPLATES[0]) => {
+    const existing = pages.find(p => p.page === template.page)
+    // Try to parse stored JSON content first, then fall back to top-level fields
+    let stored: Record<string, string> = {}
+    if (existing?.content) {
+      try { stored = JSON.parse(existing.content) } catch { /* ignore */ }
+    }
+    const fields: Record<string, string> = {}
+    template.fields.forEach(f => {
+      fields[f] = stored[f] ?? (existing?.[f] ?? '')
+    })
+    setSelected({ ...template })
+    setForm(fields)
+  }
+
+  const handleSave = async () => {
+    if (!selected) return
+    setSaving(true)
+    try {
+      // content is the JSON blob; title defaults to the page key inside the route
+      const payload = {
+        page: selected.page,
+        title: form.title || form.heroTitle || form.mayorName || selected.label,
+        content: JSON.stringify(form),
+      }
+      const res = await fetch('/api/admin/pages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      if (res.ok) {
+        toast({ title: '✓ Page updated!' })
+        fetchPages()
+      } else {
+        const d = await res.json()
+        toast({ title: 'Error saving page', description: d.error || '', variant: 'destructive' })
+      }
+    } catch { toast({ title: 'Network error', variant: 'destructive' }) }
+    setSaving(false)
+  }
+
+  const isImageField = (f: string) =>
+    f.toLowerCase().includes('image') || f.toLowerCase().includes('photo')
+  const isLongField = (f: string) =>
+    f.toLowerCase().includes('text') || f.toLowerCase().includes('bio') ||
+    f.toLowerCase().includes('intro') || f.toLowerCase().includes('history') ||
+    f.toLowerCase().includes('quote') || f.toLowerCase().includes('embed')
+
+  return (
+    <div className="space-y-4">
+      <p className="text-sm text-muted-foreground">
+        Edit content for each page of the website. Changes are saved to the database and displayed immediately.
+      </p>
+      <div className="grid md:grid-cols-2 gap-4">
+        {/* Page list */}
+        <div className="space-y-2">
+          <h3 className="font-bold text-sm" style={{ color: '#0d4a28' }}>Select a Page to Edit</h3>
+          {PAGE_TEMPLATES.map(template => {
+            const hasData = pages.some(p => p.page === template.page)
+            return (
+              <div key={template.page} onClick={() => openPage(template)}
+                className={`flex items-center justify-between p-3 rounded-xl border cursor-pointer transition-all hover:shadow-md ${selected?.page === template.page ? 'border-[#0d4a28] bg-[#0d4a2808]' : 'border-gray-100 bg-white'}`}>
+                <div>
+                  <span className="font-semibold text-sm">{template.label}</span>
+                  <span className="ml-2 text-[10px] text-muted-foreground">/{template.page}</span>
+                </div>
+                <Badge variant={hasData ? 'default' : 'outline'} className="text-[10px]"
+                  style={hasData ? { backgroundColor: '#0d4a28' } : {}}>
+                  {hasData ? 'Has Content' : 'Default'}
+                </Badge>
+              </div>
+            )
+          })}
+        </div>
+
+        {/* Editor */}
+        {selected ? (
+          <Card className="border-0 shadow-sm p-4 space-y-3">
+            <h3 className="font-bold text-sm" style={{ color: '#0d4a28' }}>Editing: {selected.label}</h3>
+            <div className="space-y-3 max-h-[560px] overflow-y-auto pr-1">
+              {selected.fields.map((f: string) => (
+                <div key={f} className="space-y-1">
+                  <Label className="text-xs font-bold uppercase tracking-wide">
+                    {f.replace(/([A-Z])/g, ' $1').trim()}
+                  </Label>
+                  {isImageField(f) ? (
+                    <ImagePicker value={form[f] || ''} onChange={v => setForm(p => ({ ...p, [f]: v }))} />
+                  ) : isLongField(f) ? (
+                    <Textarea
+                      value={form[f] || ''}
+                      onChange={e => setForm(p => ({ ...p, [f]: e.target.value }))}
+                      rows={3}
+                      placeholder={`Enter ${f}…`}
+                      className="text-sm"
+                    />
+                  ) : (
+                    <Input
+                      value={form[f] || ''}
+                      onChange={e => setForm(p => ({ ...p, [f]: e.target.value }))}
+                      placeholder={`Enter ${f}…`}
+                      className="text-sm"
+                    />
+                  )}
+                </div>
+              ))}
+            </div>
+            <Button onClick={handleSave} disabled={saving} className="w-full text-white" style={{ backgroundColor: '#0d4a28' }}>
+              {saving ? <><Loader2 className="h-4 w-4 animate-spin mr-2" />Saving…</> : '💾 Save Page Content'}
+            </Button>
+          </Card>
+        ) : (
+          <Card className="border-0 shadow-sm p-8 flex flex-col items-center justify-center text-center text-muted-foreground">
+            <FileText className="h-10 w-10 mb-3 opacity-20" />
+            <p className="font-semibold">Select a page to edit its content</p>
+          </Card>
+        )}
+      </div>
+    </div>
+  )
+}
+
+/* ========================= MAYOR INFO SECTION ========================= */
+function MayorInfoSection() {
+  const { toast } = useToast()
+  const [form, setForm] = useState({ name: '', nameAmharic: '', title: '', titleAmharic: '', bio: '', bioAmharic: '', quote: '', quoteAmharic: '', email: '', phone: '', photo: '', appointed: '', term: '' })
+  const [loading, setLoading] = useState(true)
+  const [saving, setSaving] = useState(false)
+
+  const MAYOR_PROFILE_KEY = 'mayor-profile'
+
+  const loadProfile = useCallback(() => {
+    fetch(`/api/admin/pages?page=${MAYOR_PROFILE_KEY}`)
+      .then(r => r.ok ? r.json() : [])
+      .then((data: any[]) => {
+        const row = Array.isArray(data) ? data[0] : data
+        if (row) {
+          try { const c = JSON.parse(row.content || '{}'); setForm(p => ({ ...p, ...c })) } catch { /* ignore */ }
+        }
+        setLoading(false)
+      })
+      .catch(() => setLoading(false))
+  }, [])
+
+  useEffect(() => { loadProfile() }, [loadProfile])
+
+  const handleSave = async () => {
+    setSaving(true)
+    try {
+      const payload = {
+        page: MAYOR_PROFILE_KEY,
+        title: `Mayor's Profile — ${form.name || 'Dessie City'}`,
+        content: JSON.stringify(form),
+      }
+      const res = await fetch('/api/admin/pages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      if (res.ok) {
+        toast({ title: '✓ Mayor profile saved!' })
+        loadProfile()
+      } else {
+        const d = await res.json()
+        toast({ title: 'Error saving profile', description: d.error || '', variant: 'destructive' })
+      }
+    } catch { toast({ title: 'Network error', variant: 'destructive' }) }
+    setSaving(false)
+  }
+
+  if (loading) return <div className="flex items-center justify-center py-20"><Loader2 className="h-6 w-6 animate-spin" style={{ color: '#0d4a28' }} /></div>
+
+  return (
+    <div className="space-y-4 max-w-2xl">
+      <p className="text-sm text-muted-foreground">Edit the Mayor's profile information displayed across the website.</p>
+
+      {/* Photo */}
+      <Card className="border-0 shadow-sm p-4">
+        <h3 className="font-bold text-sm mb-3" style={{ color: '#0d4a28' }}>Mayor Photo</h3>
+        <div className="flex items-start gap-4">
+          <img
+            src={form.photo || '/mayor-photo.png'}
+            alt="Mayor"
+            className="w-24 h-32 rounded-xl object-cover object-top border-2 border-[#0d4a28]/20 shadow"
+            onError={e => { (e.currentTarget as HTMLImageElement).src = '/mayor-photo.png' }}
+          />
+          <div className="flex-1 min-w-0">
+            <ImagePicker value={form.photo} onChange={v => setForm(p => ({ ...p, photo: v }))} />
+          </div>
+        </div>
+      </Card>
+
+      {/* Name & Title */}
+      <Card className="border-0 shadow-sm p-4 space-y-3">
+        <h3 className="font-bold text-sm" style={{ color: '#0d4a28' }}>Name & Title</h3>
+        <div className="grid grid-cols-2 gap-3">
+          <div className="space-y-1"><Label className="text-xs">Full Name (English)</Label><Input value={form.name} onChange={e => setForm(p => ({ ...p, name: e.target.value }))} placeholder="Dubale Abrare" /></div>
+          <div className="space-y-1"><Label className="text-xs">ሙሉ ስም (አማርኛ)</Label><Input value={form.nameAmharic} onChange={e => setForm(p => ({ ...p, nameAmharic: e.target.value }))} placeholder="ዱባለ አብራር" /></div>
+          <div className="space-y-1"><Label className="text-xs">Title (English)</Label><Input value={form.title} onChange={e => setForm(p => ({ ...p, title: e.target.value }))} placeholder="Mayor of Dessie City" /></div>
+          <div className="space-y-1"><Label className="text-xs">ማዕረግ (አማርኛ)</Label><Input value={form.titleAmharic} onChange={e => setForm(p => ({ ...p, titleAmharic: e.target.value }))} placeholder="የደሴ ከተማ ከንቲባ" /></div>
+          <div className="space-y-1"><Label className="text-xs">Email</Label><Input value={form.email} onChange={e => setForm(p => ({ ...p, email: e.target.value }))} placeholder="mayor@dessiecity.gov.et" /></div>
+          <div className="space-y-1"><Label className="text-xs">Phone</Label><Input value={form.phone} onChange={e => setForm(p => ({ ...p, phone: e.target.value }))} placeholder="+251 33 111 0001" /></div>
+          <div className="space-y-1"><Label className="text-xs">Appointed Year</Label><Input value={form.appointed} onChange={e => setForm(p => ({ ...p, appointed: e.target.value }))} placeholder="2023" /></div>
+          <div className="space-y-1"><Label className="text-xs">Term Length</Label><Input value={form.term} onChange={e => setForm(p => ({ ...p, term: e.target.value }))} placeholder="5 Years" /></div>
+        </div>
+      </Card>
+
+      {/* Bio */}
+      <Card className="border-0 shadow-sm p-4 space-y-3">
+        <h3 className="font-bold text-sm" style={{ color: '#0d4a28' }}>Biography & Quote</h3>
+        <div className="space-y-1"><Label className="text-xs">Biography (English)</Label><Textarea value={form.bio} onChange={e => setForm(p => ({ ...p, bio: e.target.value }))} rows={4} placeholder="Mayor's biography in English…" /></div>
+        <div className="space-y-1"><Label className="text-xs">የሕይወት ታሪክ (አማርኛ)</Label><Textarea value={form.bioAmharic} onChange={e => setForm(p => ({ ...p, bioAmharic: e.target.value }))} rows={4} placeholder="የከንቲባ የሕይወት ታሪክ…" className="font-ethiopic" /></div>
+        <div className="space-y-1"><Label className="text-xs">Mayor's Quote (English)</Label><Textarea value={form.quote} onChange={e => setForm(p => ({ ...p, quote: e.target.value }))} rows={3} placeholder="Inspirational quote from the Mayor…" /></div>
+        <div className="space-y-1"><Label className="text-xs">የከንቲባ ጥቅስ (አማርኛ)</Label><Textarea value={form.quoteAmharic} onChange={e => setForm(p => ({ ...p, quoteAmharic: e.target.value }))} rows={3} placeholder="ከከንቲባ ጥቅስ…" className="font-ethiopic" /></div>
+      </Card>
+
+      <Button onClick={handleSave} disabled={saving} className="w-full text-white py-6 text-base font-bold" style={{ backgroundColor: '#0d4a28' }}>
+        {saving ? <><Loader2 className="h-5 w-5 animate-spin mr-2" />Saving Mayor Profile…</> : '💾 Save Mayor Profile'}
+      </Button>
     </div>
   )
 }
