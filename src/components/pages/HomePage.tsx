@@ -308,7 +308,7 @@ const cityLandmarks = [
 ]
 
 const cityOfficials = [
-  { name: 'Hon. Samuel Mollalign', role: 'Mayor of Dessie City', photo: '/mayor-photo.png', social: { facebook: '#', telegram: '#', email: 'mayor@dessiecity.gov.et', phone: '+251 33 111 0001' } },
+  { name: 'Dubale Abrare / ዱባለ አብራር', role: 'Mayor of Dessie City / የደሴ ከተማ ከንቲባ', photo: '/mayor-photo.png', social: { facebook: '#', telegram: '#', email: 'mayor@dessiecity.gov.et', phone: '+251 33 111 0001' } },
   { name: 'Ato Getachew Hailu', role: 'Deputy Mayor', photo: '/official-deputy.png', social: { facebook: '#', telegram: '#', email: 'deputy@dessiecity.gov.et', phone: '+251 33 111 0002' } },
   { name: 'W/ro Tigist Mekonnen', role: 'City Council Speaker', photo: '/official-speaker.png', social: { facebook: '#', telegram: '#', email: 'speaker@dessiecity.gov.et', phone: '+251 33 111 0003' } },
   { name: 'Ato Yonas Tesfaye', role: 'City Manager', photo: '/official-manager.png', social: { facebook: '#', telegram: '#', email: 'manager@dessiecity.gov.et', phone: '+251 33 111 0004' } },
@@ -1982,7 +1982,7 @@ export default function HomePage() {
               <div className="relative">
                 {/* Gold ring */}
                 <div className="w-48 h-60 sm:w-56 sm:h-72 rounded-2xl overflow-hidden border-[3px] border-[#c8a415]/60 shadow-2xl shadow-black/30 relative z-10">
-                  <img loading="lazy" src="/mayor-photo.png" alt="Hon. Samuel Mollalign" className="w-full h-full object-cover object-top" />
+                  <img loading="lazy" src="/mayor-photo.png" alt="Dubale Abrare / ዱባለ አብራር" className="w-full h-full object-cover object-top" />
                 </div>
                 {/* Background accent */}
                 <div className="absolute -bottom-3 -right-3 w-full h-full rounded-2xl border-2 border-[#c8a415]/20 z-0" />
@@ -2019,9 +2019,9 @@ export default function HomePage() {
               </div>
               <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-1 leading-tight">
                 A MESSAGE FROM<br />
-                <span className="text-[#c8a415]">HON. SAMUEL MOLLALIGN</span>
+                <span className="text-[#c8a415]">DUBALE ABRARE / ዱባለ አብራር</span>
               </h2>
-              <p className="text-white/50 text-xs font-semibold tracking-[0.15em] uppercase mb-6">Mayor of Dessie City Administration</p>
+              <p className="text-white/50 text-xs font-semibold tracking-[0.15em] uppercase mb-6">Mayor of Dessie City Administration / የደሴ ከተማ ከንቲባ</p>
 
               {/* Quote mark */}
               <div className="relative mb-6">
@@ -2098,13 +2098,13 @@ export default function HomePage() {
                 <div className="md:col-span-2 flex items-end justify-center pt-8 px-8 md:px-0 md:pl-10 md:pb-0">
                   <div className="relative">
                     <div className="absolute -inset-3 bg-[#c8a415]/20 rounded-3xl blur-xl" />
-                    <img src="/mayor-photo.png" alt="Hon. Samuel Mollalign"
+                    <img src="/mayor-photo.png" alt="Dubale Abrare / ዱባለ አብራር"
                       className="relative w-52 md:w-64 rounded-2xl object-cover object-top shadow-2xl border-2 border-[#c8a415]/40"
                       style={{ aspectRatio: '3/4' }}
                     />
                     {/* Mayor badge */}
                     <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-[#c8a415] text-white text-[0.65rem] font-black uppercase tracking-widest px-4 py-1.5 rounded-full shadow-lg whitespace-nowrap">
-                      <Crown className="w-3 h-3" /> Mayor of Dessie City
+                      <Crown className="w-3 h-3" /> Dubale Abrare · ዱባለ አብራር
                     </div>
                   </div>
                 </div>
@@ -2119,10 +2119,11 @@ export default function HomePage() {
 
                   {/* Name */}
                   <h3 className="text-3xl md:text-4xl font-black text-white leading-tight mb-1">
-                    Hon. Samuel Mollalign
+                    Dubale Abrare<br />
+                    <span className="text-[#c8a415] text-2xl md:text-3xl">ዱባለ አብራር</span>
                   </h3>
                   <p className="text-white/40 text-xs font-semibold uppercase tracking-widest mb-7">
-                    Mayor · Dessie City Administration
+                    Mayor · የደሴ ከተማ ከንቲባ
                   </p>
 
                   {/* Quote */}

@@ -53,7 +53,7 @@ const megaMenuData: Record<string, {
     ]
   },
   'Mayor': {
-    featured: { title: "Mayor's Office", desc: "Hon. Samuel Mollalign leads Dessie's vision for heritage, harmony and progress.", img: '/mayor-photo.png', href: '/mayor' },
+    featured: { title: "Mayor's Office", desc: "Dubale Abrare (ዱባለ አብራር) leads Dessie's vision for heritage, harmony and progress.", img: '/mayor-photo.png', href: '/mayor' },
     sections: [
       {
         heading: 'Office of the Mayor', color: '#c8a415',

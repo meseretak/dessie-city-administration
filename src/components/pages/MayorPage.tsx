@@ -36,15 +36,15 @@ const socialIcons = [
 ]
 
 const mayorInfo = {
-  name: 'Samuel Molalign Desalegn',
-  title: 'Mayor of Dessie City',
+  name: 'Dubale Abrare / ዱባለ አብራር',
+  title: 'Mayor of Dessie City / የደሴ ከተማ ከንቲባ',
   photo: '/mayor-photo.png',
   email: 'mayor@dessiecity.gov.et',
   phone: '+251 33 111 0001',
   appointed: '2023',
   term: '5 Years',
   location: 'Dessie, Amhara',
-  bio: 'Brings over two decades of public service experience to the mayor\'s office. A dedicated leader and a native of Dessie, he has held various leadership positions in regional administration. His administration focuses on smart city transformation, youth empowerment, sustainable urban development, and transparent governance.',
+  bio: 'ዱባለ አብራር (Dubale Abrare) brings strong public service leadership to the Mayor\'s Office. A committed public servant and native of Dessie, his administration focuses on smart city transformation, youth empowerment, sustainable urban development, and transparent governance for the 450,000+ residents of Dessie City.',
   social: { facebook: '#', telegram: '#', linkedin: '#', email: 'mayor@dessiecity.gov.et', phone: '+251 33 111 0001' }
 }
 
